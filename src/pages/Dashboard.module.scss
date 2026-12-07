@@ -1,0 +1,40 @@
+.dashboardLayout {
+  display: flex;
+  height: 100vh;
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pageArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+.previewPanel {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f6f6f6;
+  border-left: 4px solid #ccc;
+  border-radius: 6px;
+
+  h4 {
+    margin-bottom: 0.5rem;
+    color: #444;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+}

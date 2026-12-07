@@ -1,0 +1,20 @@
+// Ortala
+@mixin flexCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Geçiş efekti
+@mixin transition($props, $duration) {
+  transition: $props $duration ease-in-out;
+}
+
+// Responsive örnek
+@mixin respond($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+}

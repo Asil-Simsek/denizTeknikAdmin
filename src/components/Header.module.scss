@@ -1,0 +1,676 @@
+.headerBar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #dddddd36;
+  border-bottom: 1px solid #ddd;
+
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+
+.notifWrapper {
+  position: relative;
+}
+
+.notifBtn {
+  position: relative;
+
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #353030;
+  transition: 3sn ease-in-out;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.notifCount {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: red;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.remCount {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: red;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.notifDropdown {
+  position: absolute;
+  top: 120%;
+  right: 0; // ✅ sola değil, sağa yaslıyoruz
+  width: 280px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 99;
+  padding: 0.5rem 0;
+
+  // Ekranda taşmayı engelle
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+.notifHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #eee;
+  font-weight: bold;
+}
+
+.clearAll {
+  background: none;
+  border: none;
+  color: #f44336;
+  cursor: pointer;
+  font-size: 0.85rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.emptyNotif {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.notifList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.notifItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  align-items: flex-start;
+
+  &.unread {
+    background-color: #f1faff;
+    font-weight: bold;
+  }
+
+  &.read {
+    background-color: #fff;
+    color: #666;
+  }
+
+  &:hover {
+    background-color: #e3f2fd;
+  }
+}
+
+.notifDelete {
+  position: absolute;
+  top: 5px; /* üstten mesafe */
+  right: 7px; /* sağdan mesafe */
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  padding: 2px;
+  z-index: 2;
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: red;
+    transform: scale(1.05);
+  }
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.notifItem {
+  cursor: pointer;
+  border-bottom: 1px solid #eee; // 🔽 Alt çizgi
+
+  &:hover {
+    background-color: #fffbe6; // Sarımsı camlı efekt
+  }
+}
+
+.highlightRow {
+  animation: pulseRowStrong 1s ease-in-out;
+  animation-iteration-count: 5;
+  border-left: 4px solid #ff9800;
+  border-right: 4px solid #ff9800;
+}
+
+@keyframes pulseRowStrong {
+  0% {
+    background-color: rgba(255, 215, 64, 0.4);
+  }
+  50% {
+    background-color: rgba(255, 215, 64, 1);
+  }
+  100% {
+    background-color: rgba(255, 215, 64, 0.4);
+  }
+}
+
+.newNotif {
+  animation: pulseYellow 1s ease-in-out;
+  animation-iteration-count: 5; /* 5 saniye boyunca */
+}
+
+.notifList li {
+  cursor: pointer; /* 👈 el işareti */
+  transition: background-color 0.3s;
+}
+.notifItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  border-bottom: 1px solid #eee;
+  transition: background 0.3s;
+}
+
+.unreadNotif {
+  background-color: #fff7e6;
+  font-weight: 600;
+}
+
+.readNotif {
+  background-color: #f9f9f9;
+  font-weight: 400;
+}
+
+.notifContent {
+  flex: 1;
+  text-align: center;
+}
+
+.notifDelete {
+  border: none;
+  color: #999;
+  cursor: pointer;
+}
+
+.message {
+  display: block;
+  margin-bottom: 4px;
+  text-align: center;
+  white-space: pre-line;
+}
+/* Başlık tipografisi */
+.notifTitle {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #076a6b;
+  letter-spacing: 0.2px;
+}
+
+/* “Tümünü Sil” linki başlıkla hizalı ve daha zarif */
+.clearAll {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b42318;
+}
+
+/* Mesaj satırı: okunaklı ve 2 satırda kırp */
+.message {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+  letter-spacing: 0.1px;
+  margin-bottom: 4px;
+}
+.notifDivider {
+  display: block;
+  height: 1px;
+  margin: 6px 0 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(7, 106, 107, 0.14) 20%,
+    rgba(7, 106, 107, 0.22) 50%,
+    rgba(7, 106, 107, 0.14) 80%,
+    transparent 100%
+  );
+  border-radius: 1px;
+  pointer-events: none; /* tıklamayı etkilemesin */
+}
+
+/* Tarih/metin tipografisi */
+.meta {
+  display: block;
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums; /* sayılar hizalı */
+}
+
+.metaLabel {
+  font-weight: 700;
+  color: #374151;
+}
+
+/* Okunmamış/okunmuş durumuna göre metin yoğunluğu */
+.unreadNotif .message {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.readNotif .message {
+  font-weight: 600;
+  color: #374151;
+}
+
+.unreadNotif .meta {
+  color: #4b5563;
+}
+.readNotif .meta {
+  color: #6b7280;
+}
+/* ========== Zebra şeritler ========== */
+.notifList {
+  /* kolay ayar için değişkenler */
+  --zebra-read-odd: #ffffff;
+  --zebra-read-even: #f6f8fa; /* çok hafif gri */
+  --zebra-unread-odd: #fff7e6; /* mevcut unread taban */
+  --zebra-unread-even: #ffefcf; /* unread için biraz daha koyu/ayrışan */
+}
+
+/* Okunmuşlar: beyaz / çok hafif gri dönüşümlü */
+.notifList .notifItem.readNotif:nth-child(odd) {
+  background-color: var(--zebra-read-odd);
+}
+.notifList .notifItem.readNotif:nth-child(even) {
+  background-color: var(--zebra-read-even);
+}
+
+/* Okunmamışlar: mevcut turuncu tonda iki ton dönüşümlü */
+.notifList .notifItem.unreadNotif:nth-child(odd) {
+  background-color: var(--zebra-unread-odd);
+}
+.notifList .notifItem.unreadNotif:nth-child(even) {
+  background-color: var(--zebra-unread-even);
+}
+
+/* Hover: zebra’yı bozmadan hafif vurgu (önceki hover’ları override eder) */
+.notifList .notifItem:hover {
+  background-image: none; /* olası eski stilleri sıfırla */
+  background-color: rgba(10, 147, 150, 0.08) !important;
+}
+
+/* İsteğe bağlı: okunmamış hover biraz daha belirgin olsun */
+.notifList .notifItem.unreadNotif:hover {
+  background-color: rgba(255, 193, 7, 0.18) !important;
+}
+/* Konteyner: çan + telefon ikonu hizası */
+.notifWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ortak küçük ikon butonu */
+.iconBtn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: #0a9396;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+
+  &:hover {
+    background: #087c7e;
+  }
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Klavye erişilebilirliği */
+  &:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.28);
+  }
+}
+
+/* Sadece telefon abonelik butonu için küçük farklılık */
+.pushBtn {
+  background: #0a9396;
+
+  /* hover'da ikonun titremesi */
+  &:hover .iconSvg,
+  &:focus-visible .iconSvg {
+    animation: phoneShake 700ms ease-in-out 1 both;
+  }
+}
+
+/* SVG ebatı (küçük, profesyonel görünüm) */
+.iconSvg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Tooltip */
+/* Telefon ikonunun tooltip'i — hamburger ile bire bir aynı */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3020;
+
+  /* ⬇ hamburger gibi: butonun SAĞINA aç */
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translateY(-50%) translateX(-4px);
+
+  padding: 6px 10px;
+  background: linear-gradient(145deg, #0a9396, #076a6b);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+
+  /* ok, butonun solundan çıkıp tooltip'e bakacak */
+}
+
+.iconBtn:hover .tooltip,
+.iconBtn:focus-visible .tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Sallanma animasyonu — nazik ve kısa */
+@keyframes phoneShake {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(12deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Hareket azaltma tercihine saygı */
+@media (prefers-reduced-motion: reduce) {
+  .pushBtn:hover .iconSvg,
+  .pushBtn:focus-visible .iconSvg {
+    animation: none;
+  }
+}
+
+/* Var olan sayaç stilinizle uyumlu küçük dokunuş (gerekirse) */
+.notifBtn {
+  position: relative;
+}
+
+.notifCount {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444; /* kırmızı */
+  color: #fff;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+/* === Ortak ölçü sabiti: çan ve telefon butonları aynı === */
+:root {
+  --header-icon-size: 36px; /* çan butonunuzun gerçek ölçüsü neyse aynısını girin */
+  --header-icon-radius: 10px;
+}
+
+/* Çan + telefon konteyneri */
+.notifWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ÇAN butonunu da kutu gibi hizaya oturt (metin yoksa bile ortalansın) */
+.notifBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--header-icon-size);
+  height: var(--header-icon-size);
+  border-radius: var(--header-icon-radius);
+  /* mevcut arka plan/çerçeveniz neyse koruyun; örn: background: #fff; */
+}
+
+.calendarBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--header-icon-size);
+  height: var(--header-icon-size);
+  border: 0;
+  border-radius: var(--header-icon-radius);
+
+  background: #0a9396;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  &:hover svg {
+    transform: scale(1.1);
+  }
+  &:hover {
+    background: #087c7e;
+    transform: scale(1.1);
+  }
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.28);
+  }
+}
+/* Bildirim sayacı (mevcudu korudum) */
+.notifCount {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Telefon ikon butonu — çanla aynı ölçü ve hizaya getirildi */
+.iconBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--header-icon-size);
+  height: var(--header-icon-size);
+  border: 0;
+  border-radius: var(--header-icon-radius);
+
+  background: #0a9396;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+
+  &:hover {
+    background: #087c7e;
+    transform: scale(1.1);
+  }
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.28);
+  }
+}
+
+/* Telefon abonelik butonu özel davranış */
+.pushBtn {
+  background: #0a9396;
+
+  &:hover .iconSvg,
+  &:focus-visible .iconSvg {
+    animation: phoneShake 700ms ease-in-out 1 both;
+  }
+}
+
+/* İkon ebadı (bire bir) */
+.iconSvg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Tooltip (buton içinde) */
+
+/* Sallanma animasyonu */
+@keyframes phoneShake {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(12deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pushBtn:hover .iconSvg,
+  .pushBtn:focus-visible .iconSvg {
+    animation: none;
+  }
+}
+
+/* Küçük ekranlarda daha kompakt yap (isteğe bağlı) */
+@media (max-width: 480px) {
+  :root {
+    --header-icon-size: 32px;
+  }
+  .iconSvg {
+    width: 16px;
+    height: 16px;
+  }
+}
+.notifBtn {
+  position: relative;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--header-icon-size);
+  height: var(--header-icon-size);
+  border: 0;
+  border-radius: var(--header-icon-radius);
+  background: #0a9396;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}

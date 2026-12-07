@@ -1,0 +1,357 @@
+/* === Genel tema renkleri === */
+
+$bg-soft: #f8f9fa;
+$teal: #0a9396;
+$teal-dark: #076a6b;
+/* === Hamburger === */
+.hamburger {
+  position: fixed;
+  top: 14px;
+
+  left: 14px;
+  z-index: 3001;
+
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  display: grid; /* ⬅︎ her boyutta görünür */
+  place-items: center;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+
+  span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: $teal-dark;
+    border-radius: 2px;
+    transition: transform 0.2s ease, width 0.2s ease;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* sidebar açıksa hamburgeri gizle */
+.hideHamburger {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* === Backdrop === */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: none;
+  pointer-events: none;
+  transition: background 0.25s ease;
+  z-index: 3000;
+}
+.backdropOpen {
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  backdrop-filter: blur(2px);
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 240px;
+  background: #f8f9fa;
+  height: 100vh;
+  padding: 1.25rem 1rem;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0 14px 14px 0;
+
+  /* Tüm boyutlarda fixed: kapandığında içerik tam genişlik olur */
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  transform: translateX(-102%); /* kapalı */
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease, background 0.25s ease;
+  z-index: 3002;
+}
+
+/* Açık durum */
+.open {
+  transform: translateX(0);
+}
+
+/* === Üst bar === */
+/* === Üst bar === */
+/* === Üst bar === */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* brand'ı yatayda ortala */
+  height: 37px; /* sabit satır yüksekliği */
+  /* NAV bir alt satıra insin */
+
+  padding: 0 0 8px 0; /* çizgiye biraz nefes */
+  margin: 0 0 12px 0; /* çizgiden sonra boşluk */
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* Ortadaki başlık normal akışta, mutlak konumlandırma yok */
+.brand {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1rem;
+  color: $teal-dark;
+  letter-spacing: 0.2px;
+
+  white-space: nowrap;
+}
+
+/* Sağ üstte X — sadece çizgi, arka plan/çerçeve yok */
+.topClose {
+  position: absolute;
+  top: 3%;
+  right: -3%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  color: $teal-dark; /* currentColor -> path rengi */
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  opacity: 0.9;
+
+  &:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.06);
+  }
+  &:active {
+    transform: translateY(-50%) scale(0.96);
+  }
+  /* tıklamayı rahatlat */
+  pointer-events: auto;
+  path {
+    pointer-events: none;
+  }
+}
+
+/* === Navigasyon === */
+.nav {
+  flex-grow: 1;
+
+  ul {
+    list-style: none;
+    margin: 10px 0 0 0;
+    padding: 0;
+
+    li {
+      margin-bottom: 0.5rem;
+      text-align: center;
+      a {
+        display: block;
+        padding: 0.6rem 0.75rem;
+        color: #333;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: background 0.2s, color 0.2s, transform 0.15s ease;
+        font-weight: 600;
+
+        &:hover {
+          background: #e9ecef;
+          transform: translateY(-1px);
+        }
+
+        &.active {
+          background: $teal;
+          color: #fff;
+          box-shadow: 0 6px 16px rgba(10, 147, 150, 0.25);
+        }
+      }
+    }
+  }
+}
+
+/* === Logout alanı === */
+.logoutWrapper {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #e6e6e6;
+}
+.logoutBtn {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #e63946, #d62828);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(214, 40, 40, 0.25);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: linear-gradient(to right, #b91c1c, #9e1c1c);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: scale(0.985);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+  }
+}
+
+/* Eski stillerle uyum için */
+.sidebar nav ul li a.active {
+  background: $teal;
+  color: #fff;
+}
+/* === Hamburger (premium) === */
+/* === Hamburger (premium) === */
+.hamburger {
+  --size: 30px;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 3001;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  background: transparent; /* ⬅️ arkada karemsi zemin YOK */
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.14s ease;
+  --bar-rise: -4px;
+  &:active {
+    transform: scale(0.98);
+  }
+
+  /* hafif dairesel halo (kutu hissi yok) */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(7, 106, 107, 0.12),
+      transparent
+    );
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 0.6; /* çok hafif bir vurgu */
+    transform: scale(1);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+/* Çizgiler: DOLGUN ve belirgin radius */
+.bar {
+  width: 26px;
+  height: 3.5px; /* ⬅️ kalınlık */
+  background: $teal-dark;
+  border-radius: 999px; /* ⬅️ belirgin ve oval */
+
+  transform-origin: center;
+}
+
+/* hover’da ufak dinamizm */
+.hamburger:hover .bar:first-child {
+  width: 24px;
+  padding: 0;
+}
+.hamburger:hover .bar:nth-child(2) {
+  width: 20px;
+  padding: 0;
+}
+.hamburger:hover .bar:last-child {
+  width: 16px;
+  padding: 0;
+}
+
+/* Açıkken X'e morflar (2 bar) */
+.isOpen .bar:first-child {
+  transform: translateY(6px) rotate(45deg);
+  width: 26px;
+}
+.isOpen .bar:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+  width: 26px;
+}
+
+/* hareketi azalt */
+@media (prefers-reduced-motion: reduce) {
+  .hamburger,
+  .bar {
+    transition: none;
+  }
+}
+
+/* Çizgiler */
+
+/* Açıkken X'e morflar */
+.isOpen .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  width: 22px;
+}
+.isOpen .bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.6);
+}
+
+/* hareketi azalt */
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+  .hamburger {
+    transition: none;
+  }
+}
+/* === Hamburger Tooltip (en alta ekle) === */
+.hamburger[data-tooltip] {
+  position: fixed; /* sabit kalsın, tooltip buna göre konumlansın */
+}
+
+.hamburger[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px); /* butonun sağında */
+  transform: translateY(-50%) translateX(-4px);
+  background: linear-gradient(145deg, #0a9396, #076a6b);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none; /* hover’ı kesmesin */
+  z-index: 3002; /* her şeyin üstünde */
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.hamburger[data-tooltip]:hover::after,
+.hamburger[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}

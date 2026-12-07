@@ -1,0 +1,595 @@
+/* ---------- THEME VARS ---------- */
+:root {
+  --radius: 12px;
+  --gap: 12px;
+  --bd: #ddd;
+  --bg-muted: #fafafa;
+  --text: #222;
+  --text-subtle: #666;
+  --primary: #1e88e5;
+  --success-bg: #e8f5e9;
+  --success-fg: #2e7d32;
+  --info-bg: #e3f2fd;
+  --info-fg: #1565c0;
+
+  --sidebar-w: 320px; /* ≥993px sol kolon */
+  --header-h: 72px; /* mobil/compactta hesap için */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* ---------- WRAP ---------- */
+.wrap {
+  padding: 16px;
+  background: linear-gradient(
+    90deg,
+    #94d2bd 0%,
+    #0a9396 25%,
+    #0a9396 50%,
+    #94d2bd 75%,
+    #0a9396 100%
+  );
+  background-size: 1000% 800%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  background: #fff;
+  backdrop-filter: saturate(120%) blur(4px);
+  min-height: var(--header-h);
+}
+
+.titleBlock {
+  display: grid;
+
+  gap: 4px;
+}
+
+.kvRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: baseline;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kvKey {
+  color: var(--text-subtle);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kvVal {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btnGhost {
+  background: linear-gradient(
+    135deg,
+    rgb(2.2, 106.44, 122.7) 0%,
+    #0a9396 25%,
+    rgb(66.16, 174.3, 153.12) 50%,
+    rgb(117.64, 196.14, 180.42) 75%,
+    rgb(2.2, 106.44, 122.7) 100%
+  );
+  background-size: 800% 800%;
+  color: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btnGhost:hover {
+  background-position: 100% 0;
+  filter: brightness(1.02);
+}
+
+/* ---------- BUTTON PRIMARY ---------- */
+.btnPrimary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+/* ---------- STATUS TEXTS ---------- */
+.info {
+  padding: 8px;
+  color: #555;
+}
+.error {
+  padding: 8px;
+  color: #b00020;
+}
+.empty {
+  padding: 8px;
+  color: #777;
+}
+.help {
+  padding: 12px;
+  color: #666;
+}
+
+/* ---------- LAYOUT GRID ---------- */
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr; /* ≥993px: iki kolon */
+  gap: var(--gap);
+  min-height: 70vh;
+}
+
+/* ---------- SIDEBAR (SOL LİSTE) ---------- */
+.sidebar {
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  background: var(--bg-muted);
+  overflow: auto; /* KENDİ SCROLL'U HER ZAMAN */
+  max-height: calc(100vh - var(--header-h) - 24px);
+}
+
+.threadItem {
+  padding: 10px 12px;
+  border-bottom: 1px solid #73b5c4;
+  cursor: pointer;
+}
+.threadItem:hover {
+  background: #f2f7ff;
+}
+.active {
+  background: #e3f2fd;
+}
+
+.threadSubject {
+  font-weight: 700;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.threadMeta {
+  font-size: 12px;
+  color: var(--text-subtle);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.threadSnippet {
+  font-size: 13px;
+  color: #444;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.badgeIn,
+.badgeOut {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badgeIn {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.badgeOut {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+/* ---------- DETAIL (SAĞ) ---------- */
+.detail {
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  padding: 12px;
+  overflow: auto;
+
+  /* sadece beyaz arka plan */
+  background: #fff;
+  color: var(--text);
+
+  max-height: calc(100vh - var(--header-h) - 24px);
+}
+
+.threadHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.threadId {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+/* Mesaj kartları okunaklı kalsın (beyaz zemin) */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.msg {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--text);
+}
+.outgoing {
+  background: #f6fbff;
+  border-color: #cfe8ff;
+}
+.incoming {
+  background: #fafafa;
+  border-color: #e0e0e0;
+}
+
+.msgTop {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #555;
+}
+.subject {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.snippet {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.replyBox {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.replyBox input,
+.replyBox textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 8px;
+}
+.replyBox textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+/* 1200↓: sidebar daralsın */
+@media (max-width: 1200px) {
+  :root {
+    --sidebar-w: 300px;
+  }
+}
+
+/* 993↓: ALT ALTA + 100vh İÇ SCROLL (ASIDE ve DETAIL ayrı ayrı) */
+@media (max-width: 993px) {
+  .wrap {
+    height: 100vh;
+    overflow: hidden; /* dış scroll kilit */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .layout {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 44%) minmax(0, 56%); /* üst liste, alt detay */
+    height: calc(100vh - var(--header-h) - 24px);
+    overflow: hidden;
+  }
+
+  .sidebar,
+  .detail {
+    max-height: unset;
+    height: 100%;
+    overflow: auto; /* iç scroll */
+  }
+
+  .header {
+    align-items: center;
+  }
+  .threadId {
+    display: none;
+  } /* küçükte thread id gizle */
+}
+
+/* 680↓: tipografi/spacing sıkılsın */
+@media (max-width: 680px) {
+  .kvKey {
+    font-size: 13px;
+  }
+  .kvVal {
+    font-size: 14px;
+  }
+  .threadSnippet {
+    display: none;
+  } /* liste daha kompakt */
+  .btnGhost,
+  .btnPrimary {
+    padding: 8px 10px;
+  }
+}
+
+/* 480↓ */
+@media (max-width: 480px) {
+  .wrap {
+    padding: 10px;
+  }
+  .header {
+    padding: 8px;
+  }
+  .detail {
+    padding: 10px;
+  }
+  .titleBlock {
+    gap: 2px;
+  }
+  .kvRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* 360↓ */
+@media (max-width: 360px) {
+  .kvKey {
+    font-size: 12px;
+  }
+  .kvVal {
+    font-size: 13px;
+  }
+  .threadSubject {
+    font-size: 14px;
+  }
+  .threadMeta {
+    font-size: 11px;
+  }
+}
+
+/* 280↓: ~250px hedef */
+@media (max-width: 280px) {
+  .wrap {
+    padding: 8px;
+  }
+  .header {
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .detail {
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .btnGhost,
+  .btnPrimary {
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  .msg {
+    padding: 8px;
+    border-radius: 10px;
+  }
+}
+/* ---- değişkenler ---- */
+:root {
+  --radius: 12px;
+  --gap: 12px;
+  --bd: #ddd;
+  --bg-muted: #fafafa;
+  --text: #222;
+  --text-subtle: #666;
+  --primary: #1e88e5;
+  --success-bg: #e8f5e9;
+  --success-fg: #2e7d32;
+  --info-bg: #e3f2fd;
+  --info-fg: #1565c0;
+
+  /* header yüksekliği için (scroll hesapları) */
+  --header-h: 64px;
+}
+
+/* ---- header (yüksekliği sabitle) ---- */
+.header {
+  min-height: var(--header-h);
+}
+
+/* ---- detail paneli beyaz kalsın ---- */
+.detail {
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  padding: 12px;
+  overflow: auto;
+
+  background: #fff; /* ← beyaz */
+  color: var(--text);
+
+  /* görünüm yüksekliğine göre iç scroll */
+  max-height: calc(100vh - var(--header-h) - 24px);
+}
+
+/* ---- sidebar’ı çok hafif koyulaştır ---- */
+.sidebar {
+  border: 1px solid #cfd8dc; /* az koyu kenar */
+  border-radius: var(--radius);
+  background: #eef4f3; /* #fafafa’dan biraz koyu */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+  overflow: auto;
+  max-height: calc(100vh - var(--header-h) - 24px); /* kendi scroll’u */
+}
+
+/* ---- genel layout yüksekliği: 100vh içi scroll ---- */
+.wrap {
+  min-height: 100vh;
+}
+.layout {
+  max-height: calc(100vh - var(--header-h) - 16px);
+}
+
+/* ---- küçük ekranda (≈<700px) buton alta & ortaya ---- */
+.headerActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap; /* <— satıra sığmazsa alta insin */
+  max-width: 100%;
+  overflow: hidden; /* olası taşma çizgisini kes */
+}
+
+/* ----- butonların temel sınırları ----- */
+.btnGhost,
+.btnPrimary {
+  max-width: 100%; /* <— container’ı aşmasın */
+  white-space: nowrap; /* metin tek satır */
+  overflow: hidden;
+  text-overflow: ellipsis; /* sığmazsa … */
+  line-height: 1.1;
+  min-height: 36px;
+  font-size: 14px;
+}
+
+/* ----- 700px altı: butonları küçült, ortaya al ----- */
+@media (max-width: 600px) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+  .headerActions {
+    justify-content: center;
+  }
+  /* Profesyonel, ince ayıraç (1px) */
+  .space {
+    /* 👇 bunlara dokunmuyoruz */
+    width: 100%;
+    height: 1px;
+    margin-top: 1rem;
+    position: relative;
+    border-radius: 1px;
+
+    /* İnce degrade çizgi */
+    background: linear-gradient(
+      90deg,
+      rgba(10, 147, 150, 0.1) 0%,
+      rgba(148, 210, 189, 0.35) 50%,
+      rgba(10, 147, 150, 0.1) 100%
+    );
+
+    /* Hafif derinlik */
+    box-shadow: 0 0 0.5px rgba(0, 0, 0, 0.1),
+      inset 0 -0.5px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Yumuşak bir parıltı; yüksekliği değiştirmez */
+  .space::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0; /* sadece görsel efekt, yer kaplamaz */
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(148, 210, 189, 0.14) 50%,
+      transparent 100%
+    );
+    filter: blur(6px);
+  }
+
+  /* Dark mode uyumu */
+  @media (prefers-color-scheme: dark) {
+    .space {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      box-shadow: 0 0 0.5px rgba(0, 0, 0, 0.6),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
+    }
+    .space::before {
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(148, 210, 189, 0.1) 50%,
+        transparent 100%
+      );
+    }
+  }
+
+  /* İsteğe bağlı varyantlar (aynı 1px yükseklik) */
+  .space--subtle {
+    /* daha mat */
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06),
+      rgba(0, 0, 0, 0.12),
+      rgba(0, 0, 0, 0.06)
+    );
+    box-shadow: inset 0 -0.5px 0 rgba(255, 255, 255, 0.2);
+  }
+  .space--strong {
+    /* daha belirgin */
+    background: linear-gradient(90deg, #0a9396, #94d2bd, #0a9396);
+    box-shadow: 0 0 2px rgba(10, 147, 150, 0.25);
+  }
+
+  .btnGhost,
+  .btnPrimary {
+    font-size: clamp(12px, 3.2vw, 14px);
+    padding: 6px 10px; /* daha küçük padding */
+    min-height: 32px;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+  }
+  .kvKey {
+    text-decoration: underline;
+  }
+}
+
+/* ----- 360px altı: biraz daha — dar cihazlar ----- */
+@media (max-width: 300px) {
+  .titleBlock span {
+    font-size: 11px;
+  }
+}

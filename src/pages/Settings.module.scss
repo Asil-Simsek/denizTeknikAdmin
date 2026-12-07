@@ -1,0 +1,655 @@
+@import "../_variables";
+@import "../_mixins";
+.section {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 0;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: rgba(0, 0, 0, 0.05);
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+  gap: 0.75rem;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  margin: 0.25rem;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  &.active {
+    background-color: #0a9396;
+
+    color: white;
+
+    h3 {
+      color: white;
+    }
+
+    .arrow {
+      color: white;
+    }
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+    border-left: 4px solid darken(#ffffff, 5%);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #333;
+  }
+
+  .arrow {
+    font-size: 1.2rem;
+    color: #666;
+    transition: transform 0.2s ease;
+  }
+}
+
+.sectionContent {
+  padding: 0.5rem 0.7rem;
+}
+.generalForm {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center; // sola yasla
+}
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 500px; // dar ve okunabilir genişlik
+  background: rgba(255, 255, 255, 0.6); // yarı saydam cam efekti
+  border: 1px solid rgba(0, 0, 0, 0.08); // yumuşak dış hat
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); // derinlik efekti
+  backdrop-filter: blur(4px); // cam efekti
+  padding: 1.5rem;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1rem;
+
+  label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #444;
+    font-size: 0.95rem;
+  }
+
+  input {
+    padding: 0.85rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: $primary-color;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      outline: none;
+    }
+  }
+}
+
+.saveBtn {
+  padding: 0.9rem 2rem;
+  background: linear-gradient(
+    135deg,
+    rgb(2.2, 106.44, 122.7) 0%,
+    #0a9396 25%,
+    rgb(66.16, 174.3, 153.12) 50%,
+    rgb(117.64, 196.14, 180.42) 75%,
+    rgb(2.2, 106.44, 122.7) 100%
+  );
+  background-size: 800% 800%;
+  color: #fff;
+
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-bottom: 1rem;
+
+  &:hover {
+    background-color: darken($primary-color, 7%);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+.formBox {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.title {
+  padding: 1rem;
+  text-align: center;
+  margin: 1rem;
+  font-weight: 700;
+  color: #0a9396;
+  font-size: 1rem;
+}
+.loadingWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.spinner {
+  border: 4px solid #eee;
+  border-top: 4px solid #0077cc;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ——— Palet ——— */
+.sectionContent {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --card-border: #e5e7eb;
+  --text: #0f172a;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+  --primary: #2563eb; /* mavi */
+  --primary-600: #1d4ed8;
+  --primary-50: #eff6ff;
+  --row-alt: #f8fafc;
+  --row-hover: #f1f5f9;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --shadow: 0 10px 20px -10px rgba(2, 6, 23, 0.15);
+
+  color: var(--text);
+}
+
+/* ——— Kart ——— */
+.tableCard {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 14px;
+  background: linear-gradient(
+    180deg,
+    var(--primary-50, #eff6ff),
+    rgba(255, 255, 255, 0)
+  );
+  border-bottom: 1px solid var(--card-border);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.2px;
+  font-size: 1rem;
+
+  font-weight: 700;
+  color: #0a9396;
+}
+
+.devicePill {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--primary-50);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+/* ——— Tablo ——— */
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+    color: var(--muted);
+    font-weight: 600;
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--row-alt);
+  }
+
+  tbody tr:hover {
+    background: var(--row-hover);
+  }
+
+  /* köşeleri yumuşat */
+}
+
+/* ——— Hücre yardımcıları ——— */
+.cellStrong {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  color: var(--muted);
+  text-align: center;
+}
+
+.truncate {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ——— Durum Rozetleri ——— */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.badgeSuccess {
+  background: rgba(22, 163, 74, 0.08);
+  color: var(--success);
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+.badgeDanger {
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotSuccess {
+  background: var(--success);
+}
+.dotDanger {
+  background: var(--danger);
+}
+
+/* ——— Boş durum ——— */
+.emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 14px;
+}
+
+/* ——— Mobil uyum ——— */
+@media (max-width: 640px) {
+  .title {
+    text-align: center;
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .truncate {
+    max-width: 180px;
+  }
+}
+/* ===== GeneralSettings responsive (≤993px) ===== */
+@media (max-width: 993px) {
+  .generalForm {
+    /* ortadaki dar kolon hissini kaldır, kenarlardan nefes ver */
+    align-items: stretch;
+    padding-inline: clamp(8px, 3.2vw, 24px);
+  }
+  .saveBtn {
+    margin-bottom: 1rem;
+  }
+  .formGrid {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 12px;
+    padding: clamp(12px, 3.4vw, 20px);
+    gap: clamp(12px, 3vw, 18px);
+    /* küçük ekranda gölge/çerçeve daha yumuşak görünsün */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .formField {
+    padding-bottom: clamp(10px, 2.2vw, 16px);
+
+    label {
+      font-size: clamp(13px, 2.6vw, 15px);
+      line-height: 1.2;
+    }
+
+    input {
+      width: 100%;
+      font-size: clamp(14px, 3vw, 16px);
+      padding: clamp(10px, 3.2vw, 14px) clamp(12px, 3.2vw, 16px);
+      border-radius: 10px;
+    }
+  }
+
+  .saveBtn {
+    width: 100%;
+    font-size: clamp(14px, 3.6vw, 18px);
+    padding: clamp(12px, 3.8vw, 16px) clamp(16px, 4vw, 20px);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Ek: küçük ekran iyileştirmeleri */
+@media (max-width: 640px) {
+  .formGrid {
+    padding: clamp(12px, 4vw, 18px);
+    border-radius: 10px;
+  }
+  .formField input {
+    /* iOS/Android klavye taşmalarına karşı güvenli yükseklik */
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 400px) {
+  .formGrid {
+    padding: 12px;
+  }
+  .saveBtn {
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+}
+/* ===== UserVisitInfo – mobil (≤993px) tam kart görünüm ve taşmasız ===== */
+@media (max-width: 993px) {
+  /* Üst başlık satırı da alt alta gelsin */
+  .tableHeader {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border-radius: 6px;
+    border: none;
+  }
+
+  .tableWrap {
+    overflow: visible; /* kartlara dönünce yatay kaydırma gerekmiyor */
+  }
+
+  .table {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+  }
+
+  .table thead {
+    display: none;
+  } /* Başlıkları td::before ile göstereceğiz */
+
+  .table tbody {
+    display: block;
+  }
+
+  .table tbody tr {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    overflow: hidden;
+  }
+
+  /* Şerit ve hover’ları kartta nötrle */
+  .table tbody tr:nth-child(even) {
+    background: #fff;
+  }
+  .table tbody tr:hover {
+    background: #fff;
+  }
+
+  .table tbody td {
+    display: block;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--card-border);
+    text-align: left;
+
+    white-space: normal;
+  }
+  .table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  /* Hücre başlığı (eski th) */
+  .table tbody td::before {
+    content: "";
+    display: block;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+    line-height: 1.15;
+  }
+
+  /* Sütun etiketleri */
+  .table tbody td:nth-child(1)::before {
+    content: "Kullanıcı";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .table tbody td:nth-child(2)::before {
+    content: "IP";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .table tbody td:nth-child(3)::before {
+    content: "Cihaz";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .table tbody td:nth-child(4)::before {
+    content: "Konum";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .table tbody td:nth-child(5)::before {
+    content: "Son Online";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .table tbody td:nth-child(6)::before {
+    content: "Son Offline";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+  .table tbody td:nth-child(7)::before {
+    content: "Durum";
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+
+  /* Uzun metinler asla taşmasın */
+  .truncate {
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word; /* konum gibi uzun metinler */
+    overflow-wrap: anywhere;
+  }
+  .mono {
+    white-space: normal; /* tarih/ip tek satıra zorlanmasın */
+    overflow-wrap: anywhere;
+  }
+
+  /* Rozet ve nokta mobilde düzgün hizalansın */
+  .badge {
+    align-items: center;
+    gap: 8px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  /* Kart içi tipografi biraz küçülsün */
+  .table {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .table tbody td {
+    padding: 10px 12px;
+  }
+  .table tbody td::before {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .title {
+    text-align: center;
+    font-weight: 700;
+    color: #0a9396;
+    font-size: 1rem;
+  }
+}
+/* === ALT BOŞLUK EŞİTLEYİCİ — TÜM SEKMELER === */
+.section {
+  --section-pad-x: 16px;
+  --section-pad-b: 28px; /* her bölüm için tek standart alt boşluk */
+}
+
+/* Slide wrapper (sectionHeader’dan sonraki dış kap) */
+.section > .sectionHeader + div {
+  padding: 0 var(--section-pad-x) var(--section-pad-b);
+  display: flow-root; /* margin-collapsing önle */
+}
+
+/* İç kap: köşe yuvarlak + taşma yok */
+.section > .sectionHeader + div > div {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  overflow: hidden;
+}
+
+/* İçerikte son elemanın dış marjinini kaldır -> total hep aynı kalsın */
+.section
+  > .sectionHeader
+  + div
+  > div
+  > :is(
+    .publishBtn,
+    .publishBar,
+    .actions,
+    .generalForm,
+    .formGrid,
+    .formBox,
+    .tableWrapper,
+    .table,
+    .moduleBox,
+    .months,
+    .panel,
+    .createUserContainer,
+    .exportWrapper
+  ):last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ExportData kökünün “auto” alt marjinini kapat (yalnızca section içinde) */
+.section > .sectionHeader + div > div > .exportWrapper {
+  margin-bottom: 0 !important;
+}
+
+/* Çok küçük ekranlarda da eşit boşluk devam etsin */
+@media (max-width: 380px) {
+  .section {
+    --section-pad-b: 28px;
+  } /* istersen 24–32px arası oynatabilirsin */
+}
+.tableCard {
+  margin-bottom: 1rem;
+}

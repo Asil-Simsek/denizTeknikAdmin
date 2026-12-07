@@ -1,0 +1,424 @@
+.exportWrapper {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin: 1rem auto;
+  max-width: 1200px;
+  margin-bottom: 1rem;
+
+  h3 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.moduleBox {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+  h4 {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0a9496;
+  }
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  justify-content: center;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fafafa;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    input {
+      accent-color: #0a9496;
+      cursor: pointer;
+    }
+
+    &:hover {
+      background: #e4fafa;
+      border-color: #0a9496;
+    }
+  }
+
+  .selected {
+    background-color: #0a9496;
+    color: #fff;
+    border-color: #0a9496;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  justify-content: center;
+
+  button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    font-size: 0.95rem;
+  }
+}
+
+.exportBtn {
+  background: linear-gradient(
+    135deg,
+    rgb(2.2, 106.44, 122.7) 0%,
+    #0a9396 25%,
+    rgb(66.16, 174.3, 153.12) 50%,
+    rgb(117.64, 196.14, 180.42) 75%,
+    rgb(2.2, 106.44, 122.7) 100%
+  );
+  background-size: 800% 800%;
+  color: #fff;
+
+  border: none;
+
+  &:hover {
+    background: #0072a3;
+  }
+
+  &:disabled {
+    background: #b5d5e8;
+    cursor: not-allowed;
+  }
+}
+
+.dangerBtn {
+  background: linear-gradient(to right, #e74c3c, #d63031);
+  color: #fff;
+  border: none;
+
+  &:hover {
+    background: linear-gradient(to right, #c0392b, #b71c1c);
+  }
+
+  &:disabled {
+    background: #f5a29c;
+    cursor: not-allowed;
+  }
+}
+
+.zipPasswordBox {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+  border: 1px dashed #0a9496;
+  text-align: center;
+
+  p {
+    margin-bottom: 0.75rem;
+    color: #2c3e50;
+    font-weight: 500;
+  }
+
+  button {
+    background: #0a9496;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #087f81;
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 0.5rem;
+    color: #555;
+    font-style: italic;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal {
+  background: linear-gradient(145deg, #ffffff, #f9f9f9);
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: slideUp 0.3s ease-out;
+
+  h3 {
+    margin: 0 0 1rem 0;
+    color: #0a9496;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  input {
+    padding: 0.7rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fff;
+    transition: border 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: #0a9496;
+      box-shadow: 0 0 0 2px rgba(10, 148, 150, 0.2);
+      outline: none;
+    }
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+
+  button {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .confirmBtn {
+    background: #0a9496;
+    color: white;
+    border: none;
+
+    &:hover {
+      background: #087f81;
+    }
+  }
+
+  .cancelBtn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+
+    &:hover {
+      background: #c0392b;
+    }
+  }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #f2fdfd;
+  color: #0a9496;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  .icon {
+    transition: transform 0.3s ease;
+    transform: rotate(0deg); // sağa bak
+  }
+
+  &.open {
+    background: #0a9496;
+    color: #fff;
+
+    .icon {
+      transform: rotate(90deg); // aşağı bak
+    }
+  }
+}
+
+.months {
+  padding: 0.75rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(
+    6,
+    1fr
+  ); /* masaüstü: 6 sütun → 12 ay = 2 satır */
+  gap: 0.75rem;
+  border-top: 1px solid #e0e0e0;
+  background: #fbfbfb;
+}
+
+/* her hücredeki label tam genişlikte ve merkezli */
+.months label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  background: #fafafa;
+  cursor: pointer;
+
+  input {
+    accent-color: #0a9496;
+    cursor: pointer;
+  }
+}
+
+/* responsive kolon sayıları */
+@media (max-width: 1200px) {
+  .months {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .months {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .months {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* ---- SADECE "Müşteri Tablosu" (name=customer-export) radyo butonları için ---- */
+/* Metni asla aşağı indirme; yer daralınca 3’lü dizilim → 2 → 1 sütun olacak */
+.months:has(input[type="radio"][name="customer-export"]) {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.months:has(input[type="radio"][name="customer-export"]) label {
+  white-space: nowrap; /* yazı aşağı inmesin */
+  justify-content: center; /* ortala */
+}
+
+/* Çok dar ekran güvenliği: tamamen alt alta */
+@media (max-width: 480px) {
+  .months:has(input[type="radio"][name="customer-export"]) {
+    grid-template-columns: 1fr;
+  }
+}
+/* 312px ve altı: Ay butonları taşmasın, hepsi alt alta gelsin */
+@media (max-width: 312px) {
+  .months {
+    grid-template-columns: 1fr !important; /* tek sütun */
+  }
+  .months label {
+    width: 100%;
+    min-width: 0;
+    justify-content: center; /* ortalı dursun */
+  }
+}
+/* —— ConfirmDialog / Prompt içerikleri için —— */
+.dialogText {
+  white-space: pre-line; /* \n'leri koru */
+  word-break: break-word; /* uzun kelimeleri kır */
+  overflow-wrap: anywhere; /* dar ekranda taşma yapmasın */
+  max-width: 100%;
+}
+
+/* Admin şifresi isteme kutusu */
+.passwordPrompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.passwordInput {
+  width: 100%;
+  min-width: 0; /* en dar ekranda taşmayı engelle */
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Küçük ekranlarda tipografi/padding küçült */
+@media (max-width: 400px) {
+  .passwordInput {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+}
+@media (max-width: 320px) {
+  .passwordInput {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+/* 250px ve altı için de güvenlik payı */
+@media (max-width: 250px) {
+  .passwordInput {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}

@@ -1,0 +1,1261 @@
+/* =========================================================
+   UserManagement.module.scss — Flatten + Dialog Final
+   ========================================================= */
+.panel {
+  --teal: #0a9496;
+  --teal-600: #087f81;
+  --teal-soft: #f2fdfd;
+  --blue: #3498db;
+  --blue-600: #2c80b4;
+  --red: #e74c3c;
+  --red-700: #c0392b;
+  --muted: #2c3e50;
+  --card: #fff;
+  --border: #e0e0e0;
+  --soft: #f5f7f8;
+  --shadow: 0 2px 8px rgba(10, 148, 150, 0.08);
+  --radius: 10px;
+  --radius-sm: 8px;
+  --gap: clamp(8px, 1.6vw, 14px);
+  --pad: clamp(10px, 1.8vw, 16px);
+  --control-h: clamp(36px, 7vw, 44px);
+  --fs-sm: clamp(11px, 2.3vw, 13px);
+  --fs-base: clamp(12px, 2.5vw, 14px);
+  --fs-md: clamp(13px, 2.8vw, 15px);
+  --fs-lg: clamp(14px, 3.2vw, 16px);
+}
+
+/* ---------- Panel / tipografi ---------- */
+.panel {
+  padding: 1rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  h2,
+  h3 {
+    color: var(--muted);
+    margin: 0 0 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    font-size: var(--fs-lg);
+  }
+}
+
+/* ---------- Kontroller (aynı yükseklik) ---------- */
+.panel input[type="text"],
+.panel input[type="password"],
+.panel input[type="email"],
+.panel select,
+.panel button {
+  height: var(--control-h);
+  font-size: var(--fs-base);
+}
+
+/* FORM ELEMANLARINI PILL (YUVARLAK) YAPTIK */
+.panel input[type="text"],
+.panel input[type="password"],
+.panel input[type="email"],
+.panel select {
+  width: 100%;
+  padding: 0 1.1rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 9999px; /* <-- pill */
+  &:focus {
+    border-color: var(--teal);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(10, 148, 150, 0.15);
+  }
+  &::placeholder {
+    color: #8a8a8a;
+  }
+}
+
+.panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 0 1.05rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.2s, color 0.2s, transform 0.08s;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.073);
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.addUsers,
+.enabledBtn,
+.saveBtn,
+.showForm {
+  background: var(--blue);
+  color: #fff;
+  &:hover {
+    background: var(--blue-600);
+  }
+}
+.permissionUpdateBtn,
+.roleUpdateBtn {
+  background: linear-gradient(90deg, #e74c3c, #d63031);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  &:hover {
+    background: linear-gradient(90deg, #c0392b, #b71c1c);
+  }
+}
+.cancelBtn,
+.hideForm,
+.deleteBtn {
+  background: var(--red);
+  color: #fff;
+  &:hover {
+    background: var(--red-700);
+  }
+}
+
+/* ---------- Form ---------- */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-bottom: 1.25rem;
+  justify-items: stretch;
+  align-items: center;
+  @media (max-width: 993px) {
+    grid-template-columns: 1fr;
+  }
+}
+.passwordWrapper {
+  position: relative;
+  input {
+    padding-right: 2.4rem;
+  }
+  .eyeButton {
+    position: absolute;
+    top: 50%;
+    right: 0.35rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: #555;
+    width: var(--control-h);
+    height: var(--control-h);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px; /* ikon buton da yuvarlak */
+    &:hover {
+      color: #000;
+    }
+  }
+}
+.roleSelect,
+.otherRoleInput {
+  width: 100%;
+}
+
+.toggleFormBtn {
+  background: linear-gradient(
+    135deg,
+    #026a7a 0%,
+    #0a9396 25%,
+    #42ae99 60%,
+    #75c4b4 85%,
+    #026a7a 100%
+  );
+  background-size: 800% 800%;
+  color: #fff;
+  border: none;
+  display: grid;
+  place-items: center;
+  margin: 0 auto var(--gap);
+}
+.createUserContainer {
+  background: var(--soft);
+  padding: calc(var(--pad) + 4px);
+  border-radius: var(--radius);
+  color: #333;
+  margin-bottom: calc(var(--gap) * 2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transform-origin: top;
+  transition: all 0.35s ease;
+  &.hideFormArea {
+    max-height: 0;
+    opacity: 0;
+    padding-block: 0;
+    margin-bottom: 0;
+    transform: translateY(-6px);
+  }
+  &.showFormArea {
+    max-height: 1400px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.searchInput {
+  width: 100%;
+  max-width: 360px;
+  margin: 0.5rem auto;
+  text-align: center;
+  justify-self: center;
+}
+
+/* ---------- Akordeon kutuları ---------- */
+.moduleBox {
+  width: 100%;
+  margin: 0 0 calc(var(--gap) * 1.25);
+  padding: var(--pad);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ====== GLOBAL FLATTEN ====== */
+.moduleBox .moduleBox,
+.moduleBox .moduleBox .moduleBox,
+.moduleBox .moduleBox .moduleBox .moduleBox {
+  display: contents !important;
+}
+
+/* Başlık */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: none;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  font-size: var(--fs-md);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  > span {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon {
+    transition: transform 0.25s ease;
+    transform: rotate(0deg); /* KAPALIYKEN SAĞA */
+  }
+  &.open {
+    background: var(--teal);
+    color: #fff;
+    .icon {
+      transform: rotate(90deg); /* AÇILINCA AŞAĞI */
+    }
+  }
+}
+/* down yardımcı sınıfı artık gereksiz; istersen silebilirsin */
+.icon.down {
+  transform: rotate(90deg);
+}
+
+.icon.down {
+  transform: rotate(0);
+}
+
+/* Dropdown bölümleri */
+.dropdownSection {
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: var(--gap);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: #fff;
+  .dropdownContent {
+    padding: 0.75rem;
+    display: grid;
+    gap: 0.6rem;
+
+    align-items: stretch;
+    justify-items: stretch;
+  }
+}
+
+/* Yetkiler aç/kapa */
+.permissionsCell {
+  text-align: center;
+}
+.permToggleBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--teal-soft);
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+
+  /* OKU BÜYÜT: */
+  .icon {
+    font-size: 30px; /* <— eklendi */
+    transform: rotate(-90deg);
+    transition: transform 0.25s;
+  }
+
+  &.open {
+    background: var(--teal);
+    color: #fff;
+    .icon {
+      transform: rotate(0);
+    }
+  }
+  &:hover {
+    background: #e4fafa;
+    color: var(--teal-600);
+  }
+
+  svg {
+    width: 15px; /* büyüklük burada */
+    height: 15px; /* 24–28 deneyebilirsin */
+    flex-shrink: 0; /* sıkışmasın */
+    display: block; /* baseline yerine kutu hizası */
+  }
+}
+
+/* Yetki grid */
+.permissionGrid {
+  display: grid;
+
+  gap: 0.75rem;
+  align-items: stretch;
+  justify-content: left;
+}
+.permissionItem {
+  border-radius: 10px;
+  padding: 0.5rem;
+  background: transparent;
+}
+.permissionLabel {
+  display: grid;
+  align-items: center;
+  /* gap: 0.5rem; */
+  color: #2c3e50;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  /* font-weight: 600; */
+  font-size: var(--fs-sm);
+  width: 900%;
+  font-weight: 600;
+  word-break: normal;
+  hyphens: auto;
+  text-align: start;
+}
+
+/* ---------- Tablo ---------- */
+.tableWrapper {
+  background: var(--soft);
+  border-radius: var(--radius);
+  padding: calc(var(--pad) + 0.25rem);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 0;
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 0.7rem;
+    text-align: center;
+    background: #fff;
+    vertical-align: middle;
+    word-break: break-word;
+    hyphens: auto;
+    font-size: var(--fs-base);
+  }
+  th {
+    font-weight: 700;
+    font-size: var(--fs-md);
+  }
+  tbody tr:nth-child(even) td {
+    background: #f7fafb;
+  }
+
+  tbody tr:hover td {
+    background: #eef6f6;
+    transition: background 0.2s;
+  }
+}
+
+/* Mobil tablo = kart */
+@media (max-width: 993px) {
+  .tableWrapper {
+    padding: 0.75rem;
+  }
+  .table {
+    border: 0;
+    table-layout: auto;
+    thead {
+      display: none;
+    }
+    tr {
+      display: block;
+      border: 1px solid #eaeaea;
+      border-radius: var(--radius);
+      background: #fff;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    td {
+      display: block;
+      border: 0;
+      border-top: 1px solid #f3f3f3;
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      position: relative;
+      &:first-child {
+        border-top: 0;
+      }
+      &::before {
+        display: block;
+        font-weight: 700;
+        color: var(--teal);
+        margin-bottom: 0.4rem;
+        line-height: 1.1;
+        font-size: var(--fs-sm);
+      }
+    }
+
+    tr td:nth-child(1)::before {
+      content: "Seç";
+    }
+    tr td:nth-child(2)::before {
+      content: "Kullanıcı Adı";
+    }
+    tr td:nth-child(3)::before {
+      content: "Rol";
+    }
+    tr td:nth-child(4)::before {
+      content: "Durum";
+    }
+    tr td:nth-child(5)::before {
+      content: "Takım";
+    }
+    tr td:nth-child(6)::before {
+      content: "Yetkiler";
+    }
+    tr td:nth-child(7)::before {
+      content: "İşlemler";
+    }
+  }
+  .dropdownSection .dropdownContent {
+    grid-template-columns: 1fr;
+  }
+  .editControls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .sectionHeader,
+  .permissionUpdateBtn,
+  .roleUpdateBtn,
+  .enabledBtn,
+  .deleteBtn {
+    width: 100%;
+  }
+  .statusText {
+    text-align: center;
+  }
+}
+
+/* Mikro kırılımlar */
+@media (max-width: 350px) {
+  .sectionHeader {
+    padding: 0.6rem 0.75rem;
+    font-size: var(--fs-base);
+  }
+}
+@media (max-width: 320px) {
+  .panel {
+    padding: 0.75rem;
+  }
+  .moduleBox {
+    padding: 0.75rem;
+  }
+}
+@media (max-width: 280px) {
+  .panel {
+    padding: 0.5rem;
+  }
+  .table tr {
+    margin-bottom: 0.6rem;
+  }
+}
+@media (max-width: 250px) {
+  .panel {
+    padding: 0.4rem;
+  }
+  .permissionGrid {
+    grid-template-columns: 1fr;
+  }
+  .permToggleBtn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- Buton varyantları ---------- */
+button.activeOption,
+button.passiveOption {
+  padding: 0 0.9rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background 0.2s;
+  font-size: var(--fs-base);
+}
+button.activeOption {
+  background: #2ecc71;
+  border-color: #27ae60;
+  color: #fff;
+  &:hover {
+    background: #27ae60;
+  }
+}
+button.passiveOption {
+  background: #e74c3c;
+  border-color: #c0392b;
+  color: #fff;
+  &:hover {
+    background: #c0392b;
+  }
+}
+.selectedStatus {
+  opacity: 1 !important;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+.dimmedStatus {
+  opacity: 0.55;
+}
+
+/* ---------- Team/role inputs ---------- */
+.roleEditor {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+.teamInput,
+.teamSelect {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  font-size: var(--fs-base);
+  transition: border 0.2s, box-shadow 0.2s;
+  &:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(10, 148, 150, 0.15);
+    outline: none;
+  }
+}
+.teamChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.teamChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  max-width: 100%;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ---------- Permission group ---------- */
+.permissionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  label {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    row-gap: 0.25rem;
+    font-weight: 600;
+    font-size: var(--fs-base);
+    padding-bottom: 0.4rem;
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: #dcdcdc;
+    }
+    input {
+      width: auto;
+      margin: 0;
+    }
+  }
+}
+
+/* =========================================================
+   MODAL — confirm/dialog yapı
+   ========================================================= */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.25s ease-out both;
+}
+.modal {
+  background: linear-gradient(145deg, #fff, #fafafa);
+  padding: 1.2rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  max-width: 520px;
+  width: min(94vw, 520px);
+  max-height: 85vh;
+  overflow: auto;
+  display: grid;
+  gap: 0.9rem;
+  animation: slideUp 0.28s ease-out both;
+  h3 {
+    margin: 0 0 0.5rem;
+    color: var(--teal);
+    text-align: center;
+    font-size: var(--fs-lg);
+    font-weight: 800;
+  }
+  label {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    row-gap: 0.25rem;
+    font-size: var(--fs-base);
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+  }
+  input,
+  select {
+    width: 100%;
+    font-size: var(--fs-base);
+  }
+  p,
+  span,
+  div {
+    font-size: var(--fs-base);
+    word-break: break-word;
+    hyphens: auto;
+  }
+}
+.modalActions {
+  position: sticky;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(150%) blur(1px);
+  padding-top: 0.4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  .saveBtn {
+    background: var(--teal);
+    color: #fff;
+    &:hover {
+      background: var(--teal-600);
+    }
+  }
+  .cancelBtn {
+    background: var(--red);
+    color: #fff;
+    &:hover {
+      background: var(--red-700);
+    }
+  }
+}
+.errorText {
+  color: var(--red);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: center;
+  margin-top: -0.2rem;
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ================================================
+   DİYALOG YAMALARI – (Confirm/Assign gibi modallar)
+   ================================================ */
+:where(.confirmDialog, .CenteredModal, .dialog, .react-modal, [role="dialog"]) {
+  h1,
+  h2,
+  h3 {
+    margin: 0 0 0.6rem;
+    color: var(--teal, #0a9496);
+    text-align: center;
+    font-weight: 800;
+    font-size: var(--fs-lg, 16px);
+    white-space: normal;
+    word-break: break-word;
+  }
+  *,
+  .content,
+  .body {
+    text-align: left;
+  }
+}
+
+/* Dialog içi input/select (PILL) */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  input[type="text"],
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  input[type="email"],
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) select {
+  width: 100%;
+  height: var(--control-h, 42px);
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  padding: 0 1.05rem;
+  font-size: var(--fs-base, 14px);
+  background: #fff;
+  color: #333;
+  box-sizing: border-box;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) input:focus,
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) select:focus {
+  outline: none;
+  border-color: var(--teal, #0a9496);
+  box-shadow: 0 0 0 2px rgba(10, 148, 150, 0.15);
+}
+
+/* Checkbox + metin (BEYAZ ARKA PLAN PILL) */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) label,
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) .row,
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) .item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  white-space: normal;
+  font-size: var(--fs-base, 14px);
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 9999px; /* <-- beyaz arka plan + pill */
+  border: 1px solid #ececec;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* Takımları Birleştir – listeler solda hizalı + beyaz chip görünümü korunur */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(
+    [class*="list"],
+    [class*="options"],
+    [class*="rows"],
+    [class*="sources"]
+  ) {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 0.6rem;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where([class*="list"] > *, [class*="rows"] > *, [class*="options"] > *) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* Lider checkbox grubu */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where([class*="leader"], [class*="lider"], [class*="manager"]) {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Yeni takım oluştur – kullanıcı listesi */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where([class*="userList"], [class*="users"], [class*="picker"]) {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 0.4rem 0.25rem;
+  background: #fff;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(
+    [class*="userList"] > *,
+    [class*="users"] > li,
+    [class*="picker"] > *
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  min-width: 0;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where([class*="userList"] span, [class*="users"] span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Alt aksiyon çubuğu */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(.actions, [class*="footer"]) {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.96);
+  padding-top: 0.4rem;
+  backdrop-filter: saturate(150%) blur(1px);
+}
+
+/* ================================================
+   DİYALOG BUTONLARI — RENK KURALLARI
+   ================================================ */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  height: var(--control-h, 42px);
+  padding: 0 1rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: var(--fs-base, 14px);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #f3f4f6;
+  color: #111;
+  transition: background 0.15s, color 0.15s, transform 0.06s, border-color 0.15s;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) button:hover {
+  background: #e5e7eb;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) button:active {
+  transform: translateY(1px);
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Birincil (Kaydet/İleri/Oluştur) = MAVİ */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(
+    button.saveBtn,
+    button.nextBtn,
+    button.primary,
+    button[type="submit"],
+    button[class*="ileri"],
+    button[class*="olustur"],
+    button[class*="oluştur"]
+  ) {
+  background: var(--blue, #3498db) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(
+    button.saveBtn,
+    button.nextBtn,
+    button.primary,
+    button[type="submit"],
+    button[class*="ileri"],
+    button[class*="olustur"],
+    button[class*="oluştur"]
+  ):hover {
+  background: var(--blue-600, #2c80b4) !important;
+}
+
+/* İkincil (Geri/İptal/Sil) = KIRMIZI */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(
+    button.backBtn,
+    button.cancelBtn,
+    button.deleteBtn,
+    button.danger,
+    button[class*="geri"],
+    button[class*="iptal"],
+    button[class*="cancel"]
+  ) {
+  background: var(--red, #e74c3c) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  :where(
+    button.backBtn,
+    button.cancelBtn,
+    button.deleteBtn,
+    button.danger,
+    button[class*="geri"],
+    button[class*="iptal"],
+    button[class*="cancel"]
+  ):hover {
+  background: var(--red-700, #c0392b) !important;
+}
+
+/* Dar ekranda aksiyon barı tek sütun */
+@media (max-width: 360px) {
+  :where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+    :where(.actions, [class*="footer"], .modalActions) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================
+   ANA SAYFA AKSİYON BUTONLARI — ALT ALTA + ORTALI
+   (“Takım İşlemleri”, “Yeni Kullanıcı Ekle”)
+   ================================================ */
+.addUsers,
+.teamActionsBtn,
+.showForm,
+.toggleFormBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important; /* yatay & dikey ortalı içerik */
+  text-align: center !important;
+  flex: 0 0 100% !important; /* flex satırında bile satır atlatır */
+  width: 100% !important;
+  max-width: 360px;
+  margin: 0.35rem auto !important; /* ortala */
+  border-radius: 9999px !important; /* pill */
+}
+@media (min-width: 768px) {
+  .addUsers,
+  .teamActionsBtn,
+  .showForm,
+  .toggleFormBtn {
+    max-width: 420px;
+  }
+}
+/* MODAL İÇİN MAVI SECIM BUTONLARI ZORUNLU */
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"]) .addUsers {
+  background: var(--blue, #3498db) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+:where(.confirmDialog, .CenteredModal, .dialog, [role="dialog"])
+  .addUsers:hover {
+  background: var(--blue-600, #2c80b4) !important;
+}
+/* ÜST AKSİYON BARI: satıra sığdır, ortala */
+.panel > div:first-child {
+  display: flex;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Butonların satır kırması ve ortalanması */
+.addUsers,
+.teamActionsBtn,
+.showForm,
+.toggleFormBtn {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  margin: 0.35rem auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  border-radius: 9999px !important;
+}
+/* "Takım Seç" butonu satır kaplasın ve ortalansın */
+.form .formRow {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  width: 100%;
+  max-width: 420px;
+}
+.permissionUpdateBtn {
+  display: flex !important ;
+  justify-self: center;
+}
+/* "Ekle" butonu sargısı satır kaplasın ve ortalansın */
+.form .addBtnWrap {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* İçteki gerçek butonu da blok/pill tutalım */
+.form .addBtnWrap .addUsers {
+  width: 100% !important;
+  border-radius: 9999px !important;
+}
+.permissionUpdateBtn {
+  border-radius: 9999px;
+}
+/* ===== MID-DESKTOP FIX (993–1440px): İşlemler sığmıyor ===== */
+@media (min-width: 993px) and (max-width: 1440px) {
+  /* tabloyu biraz sıkışık yap */
+  .table {
+    table-layout: fixed; /* sabit kolon hesaplaması */
+  }
+  .table th,
+  .table td {
+    padding: 0.55rem; /* daha dar yastık */
+    font-size: var(--fs-sm); /* bir kademe küçült */
+  }
+
+  /* Kullanıcı Adı + Rol + Durum + Takım daha dar; Yetkiler orta; İşlemler sabit genişlik */
+  .table th:nth-child(1),
+  .table td:nth-child(1) {
+    width: 16%;
+  }
+
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    width: 16%;
+  }
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    width: 17%;
+  }
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    width: 14%;
+  }
+  .table th:nth-child(5),
+  .table td:nth-child(5) {
+    width: 17%;
+  }
+  .table th:nth-child(6),
+  .table td:nth-child(6) {
+    width: 20%;
+  } /* İşlemler */
+  .table td:nth-child(6) {
+    justify-self: flex-start none !important;
+  }
+  .table th:nth-child(7),
+  .table td:nth-child(7) {
+    width: 27%;
+  } /* İşlemler */
+  /* Yetkiler hücresi çok büyüyorsa kes (UX için ipucu: hover’da tam gösterilebilir) */
+  .table td:nth-child(5) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* === İŞLEMLER HÜCRESİ: butonlar wrap yapsın ve ortalansın === */
+  .table td:nth-child(6) {
+    /* hücre içi grid/flex düzeni */
+    padding: 0.5rem 0.4rem;
+  }
+
+  /* Butonlar iki kolona düşebilsin */
+  .table td:nth-child(6) .editControls > * {
+    flex: 1 1 140px; /* min 140px, yer kalırsa büyüsün */
+    max-width: 200px; /* çok büyümesin */
+  }
+
+  /* Çok uzun buton metinleri taşmasın */
+  .table td:nth-child(6) button {
+    min-width: 0;
+    padding-inline: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* “Yetkiler” rozetlerinin yazı boyutunu küçültelim */
+  .permissionLabel {
+    font-size: 13px;
+  }
+}
+.roleUpdateBtn {
+  border-radius: 9999px;
+}
+/* ============================
+   ROLE & PERMISSIONS — Compact, full-width, pills
+   ============================ */
+
+/* 1) Rol hücresi içi düzenleyici (select + butonlar) */
+.table td:nth-child(2) .roleEditor {
+  display: grid;
+  gap: 8px;
+}
+
+/* 2) Yetkiler düzenleme bloğu */
+.table td:nth-child(5) .permissionEditWrap {
+  display: grid;
+  gap: 8px;
+}
+
+/* 3) Her iki hücredeki editControls’u aynılaştır: alt alta, kolon genişliğinde */
+.table td:nth-child(2) .editControls,
+.table td:nth-child(5) .editControls {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  justify-content: stretch !important;
+  align-items: stretch !important;
+}
+
+/* 4) Düğmeler: %100 genişlik, pill, tek satır, ellipsis */
+.table td:nth-child(2) .editControls .saveBtn,
+.table td:nth-child(2) .editControls .cancelBtn,
+.table td:nth-child(5) .editControls .saveBtn,
+.table td:nth-child(5) .editControls .cancelBtn {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--control-h);
+  border-radius: 9999px;
+  padding-inline: clamp(10px, 2.2vw, 14px);
+  font-weight: 800;
+  font-size: clamp(10px, 2.2vw, 12px);
+  line-height: 1; /* dikeyde taşma olmasın */
+  white-space: nowrap; /* tek satır */
+  overflow: hidden;
+  text-overflow: ellipsis; /* sığmazsa üç nokta */
+}
+
+/* 5) Rol select’i: kolon genişliğine uysun, tek satır */
+.table td:nth-child(2) .roleEditor .roleSelect {
+  width: 100%;
+  height: var(--control-h);
+  border-radius: 9999px;
+  font-size: clamp(10px, 2.2vw, 12px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.table td:nth-child(2) .roleEditor .roleSelect option {
+  font-size: clamp(10px, 2.2vw, 12px);
+}
+
+/* 6) 993px ve altı daha da sıkılaştır (yazılar küçülsün, wrap yine kapalı) */
+@media (max-width: 993px) {
+  .table td:nth-child(2) .editControls .saveBtn,
+  .table td:nth-child(2) .editControls .cancelBtn,
+  .table td:nth-child(5) .editControls .saveBtn,
+  .table td:nth-child(5) .editControls .cancelBtn {
+    font-size: clamp(9px, 2.6vw, 11px);
+    padding-inline: clamp(8px, 2.2vw, 12px);
+  }
+  .table td:nth-child(2) .roleEditor .roleSelect,
+  .table td:nth-child(2) .roleEditor .roleSelect option {
+    font-size: clamp(9px, 2.6vw, 11px);
+  }
+}
+
+/* 7) Önceden eklediğimiz “İşlemler hücresi butonları flex/wrap” kuralı
+      diğer kolonları etkilemesin diye hedefi daraltalım */
+
+.dropdownContent .enabledBtn {
+  border-radius: 9999px;
+}
+
+.dropdownContent .deleteBtn {
+  border-radius: 9999px;
+}
+.tablePick input {
+  width: auto;
+}
+.editControls {
+  justify-content: stretch;
+}
+.editControls {
+  display: grid;
+  gap: 4px;
+  button {
+    border-radius: 9999px;
+  }
+}
+.lineTitle {
+  flex-basis: 100%; /* yeni satıra atlatır */
+  margin-bottom: 4px; /* (isteğe bağlı) alt boşluk */
+  text-align: center;
+}

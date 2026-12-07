@@ -1,0 +1,71 @@
+# Spring App config
+spring.application.name=DenizTeknik Admin Backend
+server.port=8081
+
+# Supabase config
+supabase.url=https://YOUR-PROJECT-REF.supabase.co
+supabase.key=CHANGE_ME
+
+recaptcha.secret=CHANGE_ME
+
+spring.mail.username=CHANGE_ME
+spring.mail.password=CHANGE_ME
+# Gmail SMTP ayarları
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.protocol=smtp
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+
+# === Supabase PostgreSQL JDBC Ayarları ===
+spring.datasource.url=jdbc:postgresql://YOUR_DB_HOST:5432/postgres
+
+spring.datasource.username=CHANGE_ME
+spring.datasource.password=CHANGE_ME
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# (İsteğe bağlı) Hibernate DDL ayarı
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# --- Admin seed bilgileri ---
+admin.username=CHANGE_ME
+admin.password=CHANGE_ME
+admin.email=admin@example.com
+admin.security-question=CHANGE_ME
+admin.security-answer=CHANGE_ME
+
+# Cookie yapılandırması (dev için)
+app.cookie.secure=false
+app.cookie.same-site=Lax
+
+
+spring.profiles.active=dev
+
+ipdata.api.key=CHANGE_ME
+# Google Drive Service Account JSON Key
+gcp.credentials.file=keys/your-service-account.json
+
+
+# === Gmail API (read-only) ===
+gmail.accountEmail=mailbox@example.com
+gmail.clientId=CHANGE_ME
+gmail.clientSecret=CHANGE_ME
+gmail.refreshToken=CHANGE_ME
+# === Notif Device Push Vapid Keys ===
+vapid.public=CHANGE_ME
+vapid.private=CHANGE_ME
+
+# Supabase Webhook shared secret (sen belirle)
+supabase.webhook.secret=CHANGE_ME
+
+
+# Her isteğe noindex header'ı ekle
+spring.web.resources.add-mappings=true
+
+# JWT imza anahtari (en az 32 karakter, kimseyle paylasma)
+jwt.secret=CHANGE_ME_RANDOM_STRING_OF_AT_LEAST_32_CHARS
+
+# Admin panel adresi (push bildirim linkleri icin)
+app.admin.base-url=https://admin.example.com

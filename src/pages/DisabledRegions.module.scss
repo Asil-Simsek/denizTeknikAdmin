@@ -1,0 +1,308 @@
+// src/pages/DisabledRegions.module.scss
+
+.panel {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin: 1rem;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+  select {
+    padding: 0.5rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  button {
+    padding: 0.5rem 1rem;
+    background: linear-gradient(
+      135deg,
+      rgb(2.2, 106.44, 122.7) 0%,
+      #0a9396 25%,
+      rgb(66.16, 174.3, 153.12) 50%,
+      rgb(117.64, 196.14, 180.42) 75%,
+      rgb(2.2, 106.44, 122.7) 100%
+    );
+    background-size: 800% 800%;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 0.2rem;
+    text-align: left;
+  }
+  th {
+    background: #f5f5f5;
+  }
+}
+
+.enabledBtn {
+  background: #4caf50;
+  color: #fff;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.disabledBtn {
+  background: #e74c3c;
+  color: #fff;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.warning {
+  color: #a00;
+  font-style: italic;
+  margin-top: 1rem;
+}
+.toggleBtns {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.toggleBtn {
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.activeBtn {
+  background-color: #e0f8ea;
+  color: #2d6a4f;
+  border: 1px solid #2d6a4f;
+
+  &:hover {
+    background-color: #b7efd1;
+  }
+}
+
+.activeBtnSelected {
+  background-color: #2d6a4f;
+  color: #fff;
+  border: 1px solid #2d6a4f;
+}
+
+.disabledBtn {
+  background-color: #fde2e1;
+  color: #a4161a;
+  border: 1px solid #a4161a;
+
+  &:hover {
+    background-color: #fbb8b6;
+  }
+}
+
+.disabledBtnSelected {
+  background-color: #a4161a;
+  color: #fff;
+  border: 1px solid #a4161a;
+}
+
+.statusLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #444;
+  white-space: nowrap;
+}
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: space-between;
+
+  input,
+  select {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin: 1rem;
+  }
+}
+.deleteBtn {
+  background: linear-gradient(to right, #e74c3c, #d63031);
+  color: #fff;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: background 0.25s ease, transform 0.1s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    background: linear-gradient(to right, #c0392b, #b71c1c);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3);
+  }
+}
+.toggleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.previewPanel {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f4f4f4;
+  border-radius: 8px;
+
+  h3 {
+    margin-top: 1rem;
+    color: #333;
+  }
+
+  h4 {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+}
+/* ===== MOBILE (≤993px) ===== */
+@media (max-width: 993px) {
+  /* 1) FILTRELER: İl / İlçe / Tümü alt alta */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+    justify-content: initial;
+    align-items: stretch;
+    padding: 0.5rem;
+  }
+  .controls input,
+  .controls select {
+    width: 100%;
+    margin: 0; /* önceki marginleri sıfırla */
+  }
+
+  /* 2) EKLEME FORMU: İl / İlçe / Ekle alt alta */
+  .form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .form select,
+  .form button {
+    width: 100%;
+  }
+
+  /* 3) DURUM hücresi: metin üstte, butonlar alt alta, Sil en altta solda */
+  .table tbody td {
+    vertical-align: top;
+  }
+
+  .table tbody td[data-label="Durum"] {
+    --ctrl-w: 100%; /* buton genişliği sağ kolonu doldursun */
+    padding-right: 12px !important;
+  }
+
+  .table tbody td[data-label="Durum"] .toggleWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* tam genişlik */
+    gap: 8px;
+    width: 100%;
+  }
+
+  /* Durum yazısı en üstte */
+  .table tbody td[data-label="Durum"] .statusLabel {
+    order: -1;
+    margin: 0;
+    white-space: nowrap;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Butonlar alt alta */
+  .table tbody td[data-label="Durum"] .toggleBtns {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    width: 100%;
+  }
+
+  /* Aktif / Hizmet Dışı butonları ve Sil: aynı genişlik, taşma yok */
+  .table tbody td[data-label="Durum"] .toggleBtn,
+  .table tbody td[data-label="Durum"] .activeBtn,
+  .table tbody td[data-label="Durum"] .activeBtnSelected,
+  .table tbody td[data-label="Durum"] .disabledBtn,
+  .table tbody td[data-label="Durum"] .disabledBtnSelected,
+  .table tbody td[data-label="Durum"] .deleteBtn {
+    width: 100%;
+    min-height: 42px;
+    font-size: clamp(12px, 3.9vw, 14px); /* dar ekranlarda küçülterek sığdır */
+    padding: 10px 12px;
+    white-space: nowrap; /* tek satır */
+    overflow: visible; /* … kaldır */
+    text-overflow: initial;
+  }
+
+  .table tbody td[data-label="Durum"] .deleteBtn {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+}
+
+/* Ekstra dar cihazlar (≤375px): biraz daha sıkı tipografi/padding */
+@media (max-width: 375px) {
+  .table tbody td[data-label="Durum"] .toggleBtn,
+  .table tbody td[data-label="Durum"] .activeBtn,
+  .table tbody td[data-label="Durum"] .activeBtnSelected,
+  .table tbody td[data-label="Durum"] .disabledBtn,
+  .table tbody td[data-label="Durum"] .disabledBtnSelected,
+  .table tbody td[data-label="Durum"] .deleteBtn {
+    font-size: clamp(11px, 3.6vw, 13px);
+    padding: 9px 10px;
+  }
+}

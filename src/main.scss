@@ -1,0 +1,30 @@
+@import "./_variables";
+@import "./_mixins";
+
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body stili */
+body {
+  font-family: $font-family;
+  background-color: $bg-color;
+  color: $text-color;
+}
+
+.highlight-row {
+  animation: flashHighlight 0.5s ease-in-out 6;
+}
+
+@keyframes flashHighlight {
+  0%,
+  100% {
+    background-color: #fff9c4; // sarımsı cam efekti
+  }
+  50% {
+    background-color: #fff176;
+  }
+}

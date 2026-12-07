@@ -1,0 +1,30 @@
+.priceInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input {
+  width: 120px;
+  padding: 13.6px 16px;
+}
+
+.formattedDisplay {
+  font-size: medium;
+  font-weight: bold;
+  color: #222;
+  display: flex;
+  margin: 2px auto;
+}
+
+.price-separator {
+  font-size: 22px;
+  color: #1e88e5;
+  font-weight: bold;
+}
+
+.tl {
+  font-size: 20px;
+  margin-left: 4px;
+  color: #444;
+}

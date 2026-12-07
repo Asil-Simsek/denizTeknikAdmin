@@ -1,0 +1,2178 @@
+@import "../variables";
+@import "../mixins";
+// — Kurumsal palet
+$success-color: #2e7d32; // başarı
+$neutral-color: #6c757d; // ikincil / nötr gri
+$border-radius-md: 8px;
+$btn-font-size: 14px;
+$btn-padding-y: 10px;
+$btn-padding-x: 14px;
+main {
+  background: linear-gradient(
+    90deg,
+    #94d2bd 0%,
+    #0a9396 25%,
+    #0a9396 50%,
+    #94d2bd 75%,
+    #0a9396 50%
+  );
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-size: 1000% 800%;
+}
+// === GENEL ===
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 1.25rem 0;
+  padding: 12px 16px;
+
+  /* tipografi */
+  font-family: $font-family;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 28px);
+  letter-spacing: 0.2px;
+  color: #076a6b;
+  text-decoration: underline;
+  position: relative;
+  text-align: center;
+
+  /* alt çizgi: gradient + full-bleed (100vw) */
+}
+
+/* başlık ikonu rengi: kurumsal */
+.headerIcon {
+  font-size: 1.25em;
+  color: #076a6b;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.06));
+  transform: translateY(1px);
+}
+
+// === TABLO ===
+.table {
+  border-spacing: 0;
+
+  border-radius: 6px;
+  overflow: auto; // köşe taşmalarını engelle
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); // hafif gölge (opsiyonel)
+  /* ⬇️ tabloyu sabitle, ortala ve yatay taşmayı engelle */
+  table-layout: fixed; /* hücreler eşit paylaşılsın, ölçüler stabil kalsın */
+
+  margin-inline: auto; /* ekranda ortala */
+  /* kolonlar arasına dikey çizgi */
+  th + th,
+  td + td {
+    border-left: 1px solid #d7d7d7;
+  }
+
+  /* ilk hücrede iç çizgi olmasın (sadece aralarda görünsün) */
+  th:first-child,
+  td:first-child {
+    margin: 0%;
+  }
+
+  th,
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+    text-align: left;
+
+    /* ⬇️ tek satırda tut + taşmayı gizle + elipsis */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* ⬇️ küçük ekranlarda yazı boyutu viewport’a göre hafif küçülsün */
+    font-size: clamp(12px, 0.95vw, 0.95rem);
+    line-height: 1.2;
+
+    height: 56px;
+    box-sizing: border-box;
+    min-width: 0; /* elipsis için güvenlik */
+  }
+
+  th {
+    background-color: $primary-color;
+    color: white;
+    white-space: nowrap;
+  }
+}
+/* === OVERRIDES: TABLE === */
+
+/* Hücreler: tek satıra sığdır, gerektiğinde otomatik küçült (viewport’a göre) */
+.table th,
+.table td {
+  padding: 10px 12px; // biraz daha kompakt
+  height: 48px; // satır yüksekliği
+  line-height: 1.1;
+  white-space: nowrap; // asla alt satır yok
+  /* 🔑 yazıyı otomatik küçült/büyüt (tam içerik için boyut adaptasyonu) */
+  font-size: clamp(11px, 0.9vw, 14px);
+}
+
+/* Sadece kolonlar arasında dikey çizgi (soldaki ve sağdaki dış kenar hariç) */
+.table th:not(:first-child),
+.table td:not(:first-child) {
+  border-left: 1px solid #e3e3e3;
+}
+
+.unreadRow {
+  background-color: #fff7d6;
+
+  font-weight: bold;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 6px; // satırın içinde nokta
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: #e53935; // kırmızı nokta
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #fff; // beyaz halka (okunurluk)
+  }
+}
+
+.readStatus {
+  .readIcon,
+  .unreadIcon {
+    font-size: 1.1rem;
+  }
+}
+
+.sold {
+  color: green;
+  font-weight: bold;
+}
+
+.unsold {
+  color: $danger-color;
+  font-weight: bold;
+}
+
+.actions {
+  .iconButton {
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: block;
+    margin: auto;
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+
+    &.edit {
+      color: #2980b9;
+      width: 0.8rem;
+    }
+
+    &.delete {
+      color: $danger-color;
+      width: 1rem;
+    }
+
+    &.readToggle {
+      color: #666;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+}
+
+// === DETAY KUTUSU ===
+.detailsRow {
+  td {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: #333;
+    border: none;
+    border-left: 4px solid #1e88e5;
+    border-right: 1px solid #b3e5fc;
+    border-bottom: 1px solid #b3e5fc;
+    background-color: #f7fcff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  &.firstDetailsRow td {
+    border-top: 2px solid #1e88e5;
+    border-radius: 0 0 8px 8px;
+  }
+
+  // Yeni satır
+  &.middleDetailsRow td {
+    border-radius: 0;
+    margin-top: 0;
+    border-top: 1px dashed #ddd;
+  }
+}
+
+// === FİLTRE ===
+.filterControls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: space-between;
+
+  select {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 61vw;
+    text-align: center;
+  }
+}
+
+// === FORM ===
+.newForm {
+  margin-bottom: 2rem;
+  background-color: white;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.03);
+
+  h3 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: $primary-color;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: $font-family;
+    box-sizing: border-box;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  button {
+    background-color: $primary-color;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+  }
+}
+
+.editForm {
+  padding: 0.25rem 1.25rem 1.25rem; // üst padding az, alt normal
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.soldCheckGroup {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  justify-content: center;
+  width: 100%;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    input[type="radio"] {
+      accent-color: #1e88e5;
+    }
+
+    &:hover {
+      background-color: #eef5ff;
+      border-color: #1e88e5;
+    }
+  }
+}
+
+.editButtons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  justify-content: center;
+  width: 100%;
+
+  button {
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border: none;
+  }
+}
+
+.saveBtn {
+  background-color: #4caf50;
+  color: white;
+
+  &:hover {
+    background-color: #43a047;
+  }
+}
+
+.cancelBtn {
+  background-color: #f44336;
+  color: white;
+
+  &:hover {
+    background-color: #e53935;
+  }
+}
+
+// === SEARCH ===
+.searchBar {
+  margin: 1rem 0;
+
+  input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+}
+
+// === TOGGLE BUTTON ===
+
+// === PREVIEW ===
+.previewBox {
+  background-color: #f9f9f9;
+  border: 1px dashed #ccc;
+  padding: 1rem;
+  border-radius: 6px;
+  margin: 2rem 0;
+
+  h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #005f73;
+    text-align: center;
+  }
+
+  pre {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 1rem;
+  }
+}
+
+.previewTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+
+  th,
+  td {
+    padding: 14px 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  th {
+    background-color: $primary-color;
+    color: white;
+  }
+}
+
+.previewButtons {
+  display: flex;
+  gap: 1rem;
+
+  button {
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: $primary-color;
+    color: white;
+
+    &:last-child {
+      background-color: $danger-color;
+    }
+  }
+}
+
+// === TARİH (ALT ALANDA SAAT) ===
+.createdAtCell {
+  text-align: center;
+
+  span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.85em;
+    color: #666;
+    text-align: center;
+  }
+}
+
+// === RESPONSIVE ===
+@media screen and (max-width: 992px) {
+  .table {
+    font-size: 0.9rem;
+
+    th,
+    td {
+      padding: 8px 10px;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .table {
+    font-size: 0.85rem;
+
+    th,
+    td {
+      padding: 6px 8px;
+      white-space: nowrap;
+    }
+  }
+
+  .editForm,
+  .previewButtons,
+  .editButtons,
+  .filterControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toggleFormBar button,
+  .searchBar input {
+    width: 100%;
+  }
+
+  .actions .iconButton {
+    font-size: 1rem;
+    padding: 4px;
+    text-align: center;
+  }
+}
+// Visitors.module.scss
+.highlightRow {
+  animation: pulseRow 1s ease-in-out 5;
+  transition: background-color 0.3s ease;
+
+  background-color: #fff3cd;
+
+  box-shadow: 0 0 10px #ff6f00;
+  box-sizing: border-box;
+}
+
+@keyframes pulseRow {
+  0% {
+    background-color: #fff8dc; // açık krem
+  }
+  50% {
+    background-color: #ffe58a; // yumuşak sarı
+  }
+  100% {
+    background-color: #fff8dc;
+  }
+}
+.messageBlock {
+  padding: 1.25rem 1.25rem 0.25rem; // alt padding az
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-radius: 6px 6px 0 0;
+
+  padding: 0.85rem 1rem;
+
+  font-size: 1rem;
+  background-color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  p {
+    margin: 4px 0;
+  }
+
+  strong {
+    display: inline-block;
+  }
+}
+
+.notesBlock {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  textarea {
+    resize: vertical;
+    min-height: 60px;
+    padding: 8px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+  }
+}
+.table tr {
+  cursor: context-menu;
+}
+.table tbody tr:nth-child(even):not(.detailsRow) {
+  background-color: #f0e2e2;
+}
+.table tbody tr:not(.detailsRow):nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table tbody tr:not(.detailsRow):nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.table tbody tr:not(.detailsRow):hover {
+  background-color: #e3f2fd;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
+}
+.unreadRow {
+  background-color: #fffbe6 !important;
+  cursor: pointer;
+}
+.detailsRow td {
+  padding: 0; // kutu padding'ini içeriden vereceğiz
+  border: none;
+  border-left: 4px solid #1e88e5;
+  border-right: 1px solid #b3e5fc;
+  border-bottom: 1px solid #b3e5fc;
+  background-color: #f7fcff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  width: 100%;
+}
+.messageBlock,
+.editForm {
+  background-color: #f7fcff;
+  padding-left: 1.25rem;
+  margin-left: -1px; // hizalamada çizgiyi dışarı itmeden
+}
+.bulkEmailForm {
+  margin-top: 10px;
+
+  padding: 12px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+}
+.bulkActions {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.bulkEmail {
+  background-color: #1e88e5; // Mavi
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #1565c0; // Hover daha koyu mavi
+  }
+}
+
+.bulkEmailForm {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  button {
+    align-self: flex-start; // sola hizalı
+    background-color: #1e88e5; // mavi
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #1565c0;
+    }
+  }
+
+  .cancelBtn {
+    background-color: #f44336;
+    color: white;
+
+    &:hover {
+      background-color: #d32f2f;
+    }
+  }
+}
+
+.bulkActions {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.textareaWrapper {
+  position: relative;
+
+  textarea {
+    width: 100%;
+    padding: 10px 40px 10px 10px; // sağda ataç için boşluk
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+.attachIcon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  cursor: pointer;
+  color: black; // mavi ataç
+  transition: color 0.2s;
+
+  &:hover {
+    color: rgb(49, 48, 48);
+  }
+}
+
+.paperclip {
+  width: 20px;
+  height: 20px;
+}
+.attachLabel {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.attachmentsPreview {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.fileIcon {
+  font-size: 1.2rem;
+}
+
+.fileName {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================
+   DB Usage (Premium görünüm)
+   ========================= */
+
+.dbUsageWrapper {
+  position: relative;
+  max-width: 760px;
+  margin: 16px auto 24px;
+  padding: 16px 18px;
+  background: linear-gradient(145deg, #ffffff, #f9fbfb);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(10, 148, 150, 0.08);
+  text-align: center;
+}
+
+.dbUsageHeader {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 18px;
+  color: #076a6b;
+  letter-spacing: 0.2px;
+}
+
+.dbUsageTrack {
+  position: relative;
+  height: 18px;
+  background: linear-gradient(180deg, #eef4f4, #e9efef);
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(10, 148, 150, 0.06);
+}
+
+.dbUsageFill {
+  height: 100%;
+  /* width inline style ile geliyor: style={{ width: '...%' }} */
+  border-radius: inherit;
+  position: relative;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+
+  /* Parlak şerit animasyonu (zarif) */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.18) 0 8px,
+      rgba(255, 255, 255, 0.05) 8px 16px
+    );
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+    transform: translateX(-20%);
+    animation: dbStripeSlide 2.4s linear infinite;
+  }
+}
+
+/* Hareketi azalt tercihine saygı */
+@media (prefers-reduced-motion: reduce) {
+  .dbUsageFill {
+    transition: width 0.3s ease;
+  }
+  .dbUsageFill::after {
+    animation: none;
+  }
+}
+
+@keyframes dbStripeSlide {
+  to {
+    transform: translateX(20%);
+  }
+}
+
+.dbUsageInfo {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #333a;
+  font-variant-numeric: tabular-nums; /* sayılar hizalı dursun */
+}
+
+.dbUsageHint {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* ==== Duruma göre renkler (Fill + Hint) ==== */
+/* Fill için degrade, Hint için metin rengi veriyoruz. */
+/* GREEN */
+.dbUsageFill.green {
+  background: linear-gradient(90deg, #17a398, #0a9396);
+}
+.dbUsageHint.green {
+  color: #2e7d32;
+}
+
+/* YELLOW */
+.dbUsageFill.yellow {
+  background: linear-gradient(90deg, #f9c10a, #f9a825);
+}
+.dbUsageHint.yellow {
+  color: #f9a825;
+}
+
+/* ORANGE */
+.dbUsageFill.orange {
+  background: linear-gradient(90deg, #ff9800, #fb8c00);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 8px rgba(251, 140, 0, 0.35);
+}
+.dbUsageHint.orange {
+  color: #fb8c00;
+}
+
+/* RED */
+.dbUsageFill.red {
+  background: linear-gradient(90deg, #ef5350, #c62828);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 10px rgba(198, 40, 40, 0.45);
+}
+.dbUsageHint.red {
+  color: #c62828;
+}
+/* ======= DB Toggle ======= */
+.dbUsageToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0 10px 0;
+  outline: none;
+  color: #076a6b;
+
+  /* dokunmatik hedef büyüklüğü */
+  min-height: 38px;
+
+  &:hover .dbUsageTitle {
+    transform: scale(1.05);
+    transition: ease-in-out;
+    transition-duration: 0.7s;
+    width: 100%;
+  }
+}
+
+.dbUsageTitle {
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  width: 100%;
+}
+
+.dbCaret {
+  transition: transform 0.25s ease;
+  opacity: 0.85;
+}
+
+/* aria-expanded true olduğunda oku çevir */
+.dbUsageToggle[aria-expanded="true"] .dbCaret {
+  transform: rotate(180deg);
+}
+
+/* ======= Slide İçerik (grid-row animasyonu ile ölçümsüz slide) ======= */
+.dbUsageContent {
+  display: grid;
+  grid-template-rows: 0fr; /* kapalı */
+  transition: grid-template-rows 0.3s ease;
+}
+
+.dbUsageContent.open {
+  grid-template-rows: 1fr; /* açık */
+}
+
+/* İçeriği sarmalayıp taşmayı gizliyoruz */
+.dbUsageContentInner {
+  overflow: hidden;
+  display: grid;
+  gap: 8px;
+}
+
+/* hareketi azalt tercihi */
+@media (prefers-reduced-motion: reduce) {
+  .dbUsageContent {
+    transition: none;
+  }
+  .dbCaret {
+    transition: none;
+  }
+}
+/* === Kapalı/Açık tema geçişleri (smooth) === */
+/* Bu blok, mevcut DB CSS'inin EN ALTINA gelsin ki override edebilsin. */
+
+.dbUsageWrapper {
+  /* KAPALI tema (default) */
+  background: #076a6b; /* koyu arka plan */
+  color: #ffffff; /* metin rengi */
+  border-color: rgba(255, 255, 255, 0.14); /* çerçeve hafifçe görünür */
+
+  /* pürüzsüz geçişler */
+  transition: background 0.45s ease, color 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* AÇIK tema */
+.dbUsageWrapper.open {
+  background: linear-gradient(145deg, #ffffff, #f9fbfb);
+  color: #076a6b; /* tüm başlık/ok rengi buradan miras */
+  border-color: rgba(10, 148, 150, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Başlık yazısının rengi wrapper'dan miras alsın ve yumuşak geçsin */
+.dbUsageHeader,
+.dbUsageTitle {
+  color: inherit;
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+/* Toggle butonu ve ok rengi de miras + geçiş */
+.dbUsageToggle {
+  color: inherit; /* kapalıyken beyaz, açıkken teal */
+  transition: color 0.35s ease, background 0.45s ease, box-shadow 0.35s ease;
+}
+
+/* Ok ikonu (SVG/ikon) geçiş + mevcut renkten beslensin */
+.dbCaret {
+  color: inherit; /* currentColor */
+  transition: transform 0.25s ease, color 0.35s ease, opacity 0.35s ease;
+}
+
+/* (İsteğe bağlı) kapalıyken hover’da hafif parlaklık, açıkkende sade dursun */
+
+.dbUsageWrapper.open .dbUsageToggle:hover {
+  box-shadow: none;
+}
+
+/* hareketi azalt tercihi */
+@media (prefers-reduced-motion: reduce) {
+  .dbUsageWrapper,
+  .dbUsageHeader,
+  .dbUsageTitle,
+  .dbUsageToggle,
+  .dbCaret {
+    transition: none !important;
+  }
+}
+
+/* İsteğe bağlı: metin rengini de renklendir
+.dbUsageHint.green  { color: #2e7d32; }
+.dbUsageHint.yellow { color: #f9a825; }
+.dbUsageHint.orange { color: #fb8c00; }
+.dbUsageHint.red    { color: #c62828; }
+*/
+.telLink {
+  text-decoration: none;
+  color: #1565c0;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.flag {
+  margin-right: 6px;
+}
+/* === OVERRIDES: COLUMN WIDTHS === */
+/* 1: checkbox */
+
+@media screen and (max-width: 992px) {
+  .table th,
+  .table td {
+    font-size: clamp(10px, 1.2vw, 13px);
+    padding: 8px 10px;
+    height: 44px;
+  }
+
+  /* ==== ÇOCUKLAR: grid-area atamaları ==== */
+
+  /* Mail bölümü: içinde butonlar + (açıksa) form var → dikey FLEX */
+
+  /* Tekli mail formu zaten column; sadece emin olalım */
+  .bulkEmailForm {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .mailButtonsBar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .mailButtonsBar > button {
+    width: 100%;
+  }
+  .table tbody td.messageCon {
+    display: grid !important;
+    grid-template-columns: 1fr !important; /* tek kolon */
+    grid-template-areas:
+      "msg"
+      "mail"
+      "edit";
+    row-gap: 12px;
+    padding: 0 !important; /* iç bloklar padding alıyor */
+  }
+
+  /* label üretimini de kapat (soldaki sahte başlık) */
+  .table tbody td.messageCon::before {
+    content: none !important;
+  }
+
+  /* iç bloklar sırayı alsın ve tam genişlik olsun */
+  .table tbody td.messageCon .messageBlock {
+    grid-area: msg;
+    width: 100%;
+  }
+  .table tbody td.messageCon .detailsMail {
+    grid-area: mail;
+    width: 100%;
+  }
+  .table tbody td.messageCon .editForm {
+    grid-area: edit;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* taşmaları önle */
+  .table tbody td.messageCon > * {
+    min-width: 0;
+  }
+  .btn {
+    /* ... mevcutlar ... */
+    display: inline-flex;
+    align-items: center; // dikey ortalama
+    justify-content: center; // ⬅️ yatay ortalama (yazı + ikon birlikte)
+    text-align: center; // metin merkezde dursun
+  }
+  /* Edit formu: tüm input/textarea/select ve butonlar ALT ALTA + full width */
+  .editForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .editForm :where(input, select, textarea) {
+    width: 100%;
+    margin: 2px auto;
+  }
+  .editButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .editButtons button {
+    width: 100%;
+  }
+
+  /* Satıldı/Satılmadı grubunu da dikeyleştir */
+  .soldCheckGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .table th,
+  .table td {
+    font-size: clamp(10px, 2.2vw, 12px);
+    padding: 6px 8px;
+    height: 40px;
+  }
+}
+/* === FINAL OVERRIDES: FIT & SEPARATORS === */
+
+/* Kapsayıcı ekran genişliği kadar olsun, yatay taşma olmasın */
+.container {
+  max-width: 1280px; // tabloyu ekran ortasına al
+  margin: 0 auto; // ortalama
+  overflow-x: auto; // yatay scroll'u kapat
+  table-layout: fixed;
+  background-color: $bg-color;
+  font-family: $font-family;
+  border-radius: 5px;
+
+  border: 1px solid;
+
+  max-width: 100% !important;
+  margin: 0 auto;
+  padding-inline: clamp(8px, 2vw, 24px);
+  /* === GENEL === */
+
+  /* layout */
+  padding: 2rem;
+  font-family: $font-family;
+
+  /* sadece DIŞ HALKADA bej↔beyaz parıltı (iç yüzey beyaz kalır) */
+  $ring-w: 1px; /* istersen 3px yapabilirsin */
+  border-radius: 12px;
+  border: $ring-w solid transparent;
+
+  background:
+  /* içerisi beyaz kalsın */ linear-gradient(#ffffff, #ffffff)
+      padding-box,
+    /* dış çerçeve: başlıktaki ile aynı gradient */
+      linear-gradient(
+        90deg,
+        #0a9396 0%,
+        #94d2bd 25%,
+        #0a9396 50%,
+        #94d2bd 75%,
+        #0a9396 100%
+      )
+      border-box;
+
+  /* Ana temayla hafif uyumlu, çok subtle gölge */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(10, 147, 150, 0.06);
+
+  /* varsa eski “background-color: $bg-color;” satırını bu blokta KULLANMIYORUZ */
+  /* yatay scroll davranışın için üstte değil, alttaki OVERRIDES bloğundaki ayar geçerli kalacak */
+}
+
+/* Tablo tam genişlikte ve sabit layout */
+.table {
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  margin: 0 auto;
+}
+
+/* Hücreler tek satır, gerekirse küçülterek sığdır */
+.table th,
+.table td {
+  white-space: wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(11px, 0.9vw, 14px);
+  height: 48px;
+  line-height: 1.1;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+/* Dikey ayıraçlar: sadece kolonlar arasında */
+.table th + th,
+.table td + td {
+  border-left: 1px solid #e3e3e3;
+}
+
+/* “Okunma Durumu”nun SOL çizgisini kaldır (diğerleri kalsın) */
+
+/* Başlık “Okunma Durumu” kısalmasın diye biraz daha esnek yazı boyutu */
+.table thead th:nth-child(2) {
+  font-size: clamp(10px, 0.8vw, 13px);
+}
+
+/* === YÜZDELİK KOLON GENİŞLİKLERİ (ekrana FIT) ===
+   Toplam = %100, böylece tüm kolonlar her çözünürlükte görünür. */
+/* Sadece >=995px’te kolonları yüzdeyle eşitle */
+@media (min-width: 995px) {
+  .table thead th:nth-child(1),
+  .table tbody td:nth-child(1) {
+    width: 3%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(2),
+  .table tbody td:nth-child(2) {
+    width: 10%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(3),
+  .table tbody td:nth-child(3) {
+    width: 12.5%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(4),
+  .table tbody td:nth-child(4) {
+    width: 14%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(5),
+  .table tbody td:nth-child(5) {
+    width: 10%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(6),
+  .table tbody td:nth-child(6) {
+    width: 10%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(7),
+  .table tbody td:nth-child(7) {
+    width: 9%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(8),
+  .table tbody td:nth-child(8) {
+    width: 7%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(9),
+  .table tbody td:nth-child(9) {
+    width: 7%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(10),
+  .table tbody td:nth-child(10) {
+    width: 6%;
+    text-align: center;
+  }
+
+  .table thead th:nth-child(11),
+  .table tbody td:nth-child(11) {
+    text-align: center;
+  }
+
+  .table thead th:nth-child(12),
+  .table tbody td:nth-child(12) {
+    width: 8%;
+    text-align: center;
+  }
+}
+
+/* Daha dar ekranlarda e-postayı biraz kıs, başlıkları biraz küçült */
+@media (max-width: 1200px) {
+  .table thead th:nth-child(5),
+  .table tbody td:nth-child(5) {
+    width: 14%;
+  }
+  .table thead th,
+  .table td {
+    font-size: clamp(10px, 1.1vw, 13px);
+  }
+}
+@media (max-width: 992px) {
+  .table thead th:nth-child(5),
+  .table tbody td:nth-child(5) {
+    width: 100%;
+  }
+  .table thead th,
+  .table td {
+    font-size: clamp(10px, 1.6vw, 12px);
+    height: 44px;
+  }
+}
+@media (max-width: 768px) {
+  .table thead th,
+  .table td {
+    font-size: clamp(10px, 2vw, 12px);
+    height: 40px;
+  }
+}
+.bulkActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap; // dar ekranlarda alt satıra nazikçe geçsin
+
+  > * {
+    // bu satır: alt boşlukları sıfırlar
+    margin-bottom: 0 !important;
+  }
+}
+.bulkSelect {
+  background-color: #43a047;
+
+  &:hover {
+    background-color: darken(#43a047, 10%);
+  }
+}
+/* === ÜST TOOLBAR === */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* solda toplu, sağda buton */
+  gap: 12px;
+  margin: 0 0 1rem 0;
+  flex-wrap: wrap; /* dar ekranda nazikçe kırılır */
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 40px; /* içerik yokken de satır yüksekliği korunsun */
+}
+
+/* Sağdaki "Yeni Müşteri Kaydı" butonu */
+.toolbarRight {
+  margin-left: auto; /* en sağa it */
+  display: flex;
+  align-items: center;
+
+  button {
+    padding: 8px 16px;
+    background: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(17, 2, 58);
+    }
+  }
+}
+
+/* toolbar içindeki bulkActions boşluklarını sıfırla */
+.toolbar .bulkActions {
+  margin: 0 !important;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  > * {
+    margin-bottom: 0 !important;
+  }
+}
+
+// — Marka gradyan armonisi
+$brand-1: #005f73;
+$brand-2: #0a9396;
+$brand-3: #52b69a;
+$brand-4: #94d2bd;
+@mixin brandish-gradient($base, $angle: 135deg, $mix: 22%) {
+  background: linear-gradient(
+    $angle,
+    mix($base, $brand-1, $mix) 0%,
+    mix($base, $brand-2, $mix) 25%,
+    mix($base, $brand-3, $mix) 50%,
+    mix($base, $brand-4, $mix) 75%,
+    mix($base, $brand-1, $mix) 100%
+  );
+  background-size: 800% 800%;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background-position 0.35s ease, filter 0.2s ease;
+
+  &:hover {
+    background-position: 100% 0;
+    filter: brightness(1.02);
+  }
+  &:active {
+    filter: brightness(0.98);
+  }
+}
+/* === BUTTON SYSTEM: tek tip tipografi + varyantlar === */
+.btn {
+  font-family: $font-family;
+  font-weight: 600;
+  font-size: $btn-font-size;
+  line-height: 1;
+  padding: $btn-padding-y $btn-padding-x;
+  border-radius: $border-radius-md;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.02s ease;
+
+  &:hover {
+    transform: translateY(-0.5px);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+  &:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  &:focus-visible {
+    outline: 2px solid rgba($primary-color, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+/* Varyantlar */
+/* Varyantlar – hepsi marka uyumlu gradyan */
+.btn--primary {
+  @include brandish-gradient($brand-2);
+} // mavi/teal
+.btn--success {
+  @include brandish-gradient(#2e7d32);
+} // yeşil
+.btn--danger {
+  @include brandish-gradient(#c62828);
+} // kırmızı
+.btn--secondary {
+  @include brandish-gradient(#4b5563, 135deg, 18%);
+} // nötr gri (biraz daha düşük mix)
+
+/* İkincil griyi isimle kullanmak için küçük yardımcı sınıf */
+.btnSecondary {
+  @extend .btn;
+  @extend .btn--secondary;
+}
+
+/* === Mevcut sınıfları sisteme oturt: (tipografi + renkler) === */
+.bulkDelete {
+  @extend .btn;
+  @extend .btn--danger;
+}
+.bulkEmail {
+  @extend .btn;
+  @extend .btn--primary;
+}
+.bulkSelect {
+  @extend .btn;
+  @extend .btn--success;
+}
+
+.bulkCancel {
+  @extend .btn;
+  @extend .btn--danger;
+}
+
+.saveBtn {
+  @extend .btn;
+  @extend .btn--success;
+}
+.cancelBtn {
+  @extend .btn;
+  @extend .btn--danger;
+}
+
+/* toolbar ve diğer genel düğmeler */
+.toolbarRight button {
+  @extend .btn;
+  @extend .btn--primary;
+}
+.toggleFormBar button {
+  @extend .btn;
+  @extend .btn--primary;
+}
+.newForm button {
+  @extend .btn;
+  @extend .btn--primary;
+}
+.previewButtons button {
+  @extend .btn;
+} /* gerektiğinde varyant eklenebilir */
+.bulkEmailForm button {
+  @extend .btn;
+  @extend .btn--primary;
+}
+.bulkEmailForm .cancelBtn {
+  @extend .btn--danger;
+} /* iptal kırmızı */
+th {
+  background: linear-gradient(
+    135deg,
+    #005f73 0%,
+    #0a9396 25%,
+    #52b69a 50%,
+    #94d2bd 75%,
+    #005f73 100%
+  );
+  background-size: 800% 800%;
+}
+
+td.messageCon {
+  border-left: 4px solid #0a9396 !important;
+  background-color: #9fa4a85d;
+}
+.editForm {
+  border-radius: 0 0 6px 6px;
+}
+.contactNotesTextarea {
+  margin-bottom: 15px;
+}
+/* =========================
+   MOBILE CARD LAYOUT (≤993px)
+/* =========================
+   ≤993px TÜM MOBİL DÜZEN
+   ========================= */
+/* ======  ≤993px: mobil kart görünümü + dikey stack  ====== */
+@media (max-width: 993px) {
+  /* container ve tablo tam genişlik */
+  .container {
+    padding: clamp(8px, 3.5vw, 16px);
+    max-width: 100% !important;
+  }
+  .table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0;
+    box-shadow: none;
+    table-layout: fixed !important;
+  }
+  .table colgroup {
+    display: none !important;
+  }
+  .table thead {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* satırı karta çevir */
+  .table tbody tr {
+    display: block;
+    margin: 0 0 12px 0;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+  .table tbody tr.unreadRow,
+  .unreadRow {
+    background-color: #fffbe6 !important;
+  }
+
+  /* her hücre: solda label, sağda değer */
+  .table tbody td {
+    display: grid;
+    grid-template-columns: clamp(96px, 40%, 160px) 1fr; /* label | değer */
+    align-items: center;
+    gap: 6px 12px;
+    border: 0 !important;
+    border-bottom: 1px solid #eee !important;
+    padding: 12px 14px !important;
+    height: auto !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+  .table tbody td:last-child {
+    border-bottom: 0 !important;
+  }
+  .table th + th,
+  .table td + td {
+    border-left: 0 !important;
+  }
+
+  /* sol label */
+  .table tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #076a6b;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  /* === ÖZEL: İŞLEMLER hücresi (wrapper yok) ===
+     td.actions'ı FLEX yap, ::before solda, butonlar sağda YANYANA */
+
+  /* Eklenme hücresi: tek satır, soldan hizalı */
+  .createdAtCell {
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+  .createdAtCell span {
+    display: inline !important;
+    margin-left: 6px !important;
+  }
+
+  /* İl & İlçe tek satır kalsın */
+  .table tbody td[data-label="İl & İlçe"] {
+    white-space: nowrap !important;
+  }
+
+  /* Checkbox hizası/boyutu */
+  .table
+    tbody
+    td[data-label="Seç\00A0\00A0\00A0\00A0\00A0\00A0\00A0\00A0\00A0:"] {
+    align-items: center;
+  }
+  .table
+    tbody
+    td[data-label="Seç\00A0\00A0\00A0\00A0\00A0\00A0\00A0\00A0\00A0:"]
+    input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    transform: translateY(1px);
+  }
+
+  /* Detay bloğu kart içinde tam genişlik */
+  /* Detay bloğu kart içinde tam genişlik */
+  .detailsRow td:not(.messageCon),
+  .messageBlock,
+  .editForm {
+    display: block;
+    padding: 12px !important;
+    border: 0 !important;
+    background: #f7fcff;
+  }
+
+  /* td.messageCon grid olarak kalsın */
+
+  .detailsRow td {
+    border-top: 1px solid #e3f2fd !important;
+  }
+
+  /* === Toolbar / arama / filtre / butonlar: dikey ve eşit genişlik === */
+  .toolbar,
+  .toolbarLeft,
+  .toolbarRight,
+  .filterControls,
+  .previewButtons,
+  .editButtons,
+  .soldCheckGroup,
+  .bulkActions,
+  .searchBar {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .toolbarRight {
+    margin-left: 0 !important;
+  }
+  .toolbarRight button,
+  .toggleFormBar button,
+  .newForm button,
+  .previewButtons button,
+  .bulkEmailForm button,
+  .editButtons button,
+  .bulkActions > *,
+  .filterControls > *,
+  .searchBar input {
+    width: 100% !important;
+  }
+  .filterControls select {
+    width: 100% !important;
+    text-align: center;
+  }
+
+  /* form alanları */
+  .editForm > * {
+    width: 100% !important;
+  }
+  /* İşlemler  : label solda sabit, ikon grubu sağ sütunda ORTADA */
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"].actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  /* soldaki "İşlemler" label’ı için sabit/akıllı bir kolon genişliği */
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"].actions::before {
+    flex: 0 0 clamp(96px, 40%, 160px);
+    content: attr(data-label);
+    font-weight: 700;
+    color: #076a6b;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  /* ikon grubunu ortala: iki uca auto margin */
+  .table
+    tbody
+    td[data-label="İşlemler\00A0\00A0\00A0:"].actions
+    > .iconButton:first-of-type {
+    margin-left: auto !important;
+  }
+  .table
+    tbody
+    td[data-label="İşlemler\00A0\00A0\00A0:"].actions
+    > .iconButton:last-of-type {
+    margin-right: auto !important;
+  }
+
+  /* ikonların görünümü */
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"].actions > .iconButton {
+    display: inline-flex !important;
+    width: auto !important;
+    padding: 6px !important;
+    font-size: clamp(18px, 5.2vw, 22px) !important;
+    line-height: 1;
+  }
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] {
+    display: grid !important;
+    grid-template-columns: 42% 58% !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    text-align: left !important;
+  }
+
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"]::before {
+    grid-column: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+  }
+
+  /* >>> ikonları ortalayan tek sarmalayıcı */
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .actionGroup {
+    grid-column: 2 !important;
+    justify-self: center !important; /* TAM ORTA */
+    display: inline-flex !important;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+  }
+
+  /* global block/margin kurallarını EZeT */
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .iconButton {
+    display: inline-flex !important;
+    margin: 0 !important;
+    width: auto !important;
+    padding: 6px !important;
+    line-height: 1;
+    font-size: clamp(18px, 4.8vw, 22px) !important;
+  }
+}
+
+/* mikro ayar: çok dar ekranlarda label sütunu biraz daha daralsın */
+@media (max-width: 480px) {
+  .table tbody td {
+    grid-template-columns: clamp(84px, 38%, 120px) 1fr;
+  }
+}
+/* ≤480px ve ≤360px: ikonları biraz daha sola kaydır */
+@media (max-width: 480px) {
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] {
+    /* sağ kolonun merkezi biraz daha sola gelsin */
+    grid-template-columns: 41% 59% !important;
+  }
+
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .actionGroup {
+    justify-self: center !important; /* ortalama koru */
+    transform: translateX(-35px); /* hafif sola kaydır */
+  }
+}
+@media (max-width: 466px) {
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] {
+    /* sağ kolonun merkezi biraz daha sola gelsin */
+    grid-template-columns: 41% 59% !important;
+  }
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .actionGroup {
+    justify-self: center !important; /* ortalama koru */
+    transform: translateX(-30px); /* hafif sola kaydır */
+  }
+}
+@media (max-width: 456px) {
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] {
+    /* sağ kolonun merkezi biraz daha sola gelsin */
+    grid-template-columns: 41% 59% !important;
+  }
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .actionGroup {
+    justify-self: center !important; /* ortalama koru */
+    transform: translateX(-30px); /* hafif sola kaydır */
+  }
+}
+
+@media (max-width: 440px) {
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] {
+    /* sağ kolonun merkezi biraz daha sola gelsin */
+    grid-template-columns: 41% 59% !important;
+  }
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .actionGroup {
+    justify-self: center !important; /* ortalama koru */
+    transform: translateX(-20px); /* hafif sola kaydır */
+  }
+}
+
+@media (max-width: 360px) {
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] {
+    grid-template-columns: 40% 60% !important;
+  }
+  .table tbody td[data-label="İşlemler\00A0\00A0\00A0:"] .actionGroup {
+    transform: translateX(-12px); /* çok dar ekranda biraz daha */
+  }
+}
+
+/* ≤993px: Satıldı / Satılmadı label’larında radio sağda, metin solda */
+@media (max-width: 993px) {
+  .soldCheckGroup label {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row-reverse !important; /* öğe sırasını ters çevir → input sağa */
+    justify-content: space-between !important; /* metin sola, input sağa yaslanır */
+    gap: 0 !important; /* space-between kullanınca gap gereksiz */
+  }
+  .messageBlock {
+    strong {
+      display: inline-block;
+      min-width: 0;
+    }
+  }
+  /* (opsiyonel) input ile metin arasında min boşluk istersen: */
+  .soldCheckGroup label input[type="radio"] {
+    /* row-reverse olduğundan “sol”u, input ile metin arası oluyor */
+    margin-left: 8px !important;
+    accent-color: #1e88e5; /* mevcut kuralla uyumlu */
+  }
+  /* Fiyat alanı da dahil tüm kontrol elemanları %100 genişlik */
+  .editForm :where(input, select, textarea) {
+    width: 100% !important;
+  }
+  .editForm :where(input) {
+    margin-top: 2px;
+  }
+  /* Bazı custom input’lar (FormattedPriceInput vb.) wrapper içinde gelebilir */
+  .editForm :where(div, span) > input {
+    width: 100% !important;
+  }
+  /* Fiyat alanının altına örnek format bilgisi (sadece mobil/kart görünümünde) */
+  .editForm .soldCheckGroup::before {
+    content: "  Örnek format: 12.345,67₺";
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.25;
+    color: #555;
+    margin: 4px 0 6px; /* fiyat inputu ile arasına nefes */
+  }
+}
+@media (max-width: 993px) {
+  /* 1) Fiyat inputu + yanındaki TL suffix’i DİKEY diz */
+  /* En yaygın markup: <div><input /><span>(₺)</span></div> */
+  .unreadRow {
+    &::after {
+      top: 1.7% !important;
+      left: 5px !important;
+    }
+  }
+  .editForm input + span {
+    display: block !important;
+    position: static !important;
+    margin-top: 6px !important; /* input ile arası */
+    line-height: 1.2;
+    font-size: 12.5px;
+    color: #444;
+  }
+
+  /* 2) Wrapper yatay değil dikey davransın (bazı componentler inline-flex yapıyor) */
+  .editForm
+    :where(
+      .price,
+      .priceInput,
+      .formattedPriceInput,
+      [class*="price"],
+      [class*="Price"]
+    ) {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-items: start !important;
+  }
+
+  /* 3) Absoluteposition’lı suffix’leri normal akışa çek */
+  .editForm
+    :where(.currency, .suffix, .tl, [class*="suffix"], [class*="currency"]) {
+    position: static !important;
+    right: auto !important;
+    left: auto !important;
+    transform: none !important;
+    display: block !important;
+    margin-top: 6px !important;
+    font-size: 12.5px;
+    color: #444;
+  }
+
+  /* 4) Örnek format bilgisini TL yazısının yanına ekle */
+  /* (input’tan hemen sonra gelen span’ın alt açıklaması) */
+  .editForm input + span::after {
+    content: " · Örnek: 12.345,67";
+    opacity: 0.9;
+  }
+
+  /* 5) Fallback: TL simgesi SVG ise (span değil) → input + svg’yi alta al */
+  .editForm input + svg {
+    display: block !important;
+    position: static !important;
+    margin-top: 6px !important;
+  }
+  .editForm input + svg::after {
+    /* svg’nin yanına yazı ekleyemiyorsak aşağıdaki satırı kaldır */
+    content: "Örnek: 12.345,67";
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: #444;
+  }
+
+  /* 6) Fiyat alanı (ve diğerleri) %100 genişlik kalsın */
+  .editForm :where(input, select, textarea) {
+    width: 100% !important;
+  }
+  /* Bazı custom wrapper’larda input içerideyse de tam genişlet */
+  .editForm :where(div, span) > input {
+    width: 100% !important;
+  }
+}
+@media (max-width: 370px) {
+  .emailBtn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-items: center;
+  }
+}
+input {
+  padding: 0.85rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+select {
+  padding: 0.85rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* ---- Önizleme kutusu mevcut stilleriniz kalabilir ---- */
+/* Buraya sadece tabloya özel eklentiler geliyor */
+
+/* Masaüstü: .table’dan gelen kolon genişliklerini sıfırla */
+.previewTable {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    width: auto !important;
+    text-align: left !important;
+  }
+}
+
+/* Zebra/hover isterseniz kalsın; sade olsun derseniz: */
+// .previewTable tbody tr { background: #fff !important; }
+
+/* Mobil/card görünüm (Müşteri tablosu ile aynı mantık) */
+@media (max-width: 993px) {
+  .previewTable {
+    width: 100% !important;
+    border: 0;
+    box-shadow: none;
+    table-layout: fixed !important;
+  }
+
+  .previewTable thead {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .previewTable tbody tr {
+    display: block;
+    margin: 0 0 12px 0;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  .previewTable tbody td {
+    display: grid;
+    grid-template-columns: clamp(96px, 40%, 160px) 1fr; /* label | değer */
+    align-items: center;
+    gap: 6px 12px;
+    border: 0 !important;
+    border-bottom: 1px solid #eee !important;
+    padding: 12px 14px !important;
+    height: auto !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+  .previewTable tbody td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .previewTable tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #076a6b;
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
+/* Butonlar zaten sizde ≤993px’de grid/100% genişlikte; yine de garantiye alalım */
+@media (max-width: 993px) {
+  .previewButtons {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .previewButtons button {
+    width: 100% !important;
+  }
+}
+.previewButtons {
+  margin-top: 1%;
+  margin-bottom: 1%;
+  justify-content: center;
+}
+.previewBtn {
+  display: flex;
+  justify-content: center;
+}
+/* === DB Kapasite Kontrolleri: masaüstü (temel) === */
+.dbCapacityControl {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* === ≤993px: her şey alta, ortalanmış, aynı genişlik === */
+@media (max-width: 993px) {
+  .dbCapacityControl {
+    display: grid !important; /* inline flex'i ez */
+    grid-template-columns: 1fr !important; /* tek kolon */
+    justify-items: center; /* çocukları ortala */
+    gap: 10px !important;
+  }
+
+  /* label içindeki yazı üstte, input/select altta olacak şekilde dikeyleştir */
+  .dbCapacityControl label {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    width: min(420px, 100%) !important; /* mobilde sabit max genişlik */
+  }
+
+  /* input, select ve butonlar aynı genişlikte */
+  .dbCapacityControl input,
+  .dbCapacityControl select,
+  .dbCapacityControl button {
+    width: min(420px, 100%) !important; /* hepsi eşit genişlik */
+    box-sizing: border-box;
+  }
+
+  /* aynı yükseklik için küçük bir hizalama */
+  .dbCapacityControl input,
+  .dbCapacityControl select,
+  .dbCapacityControl button {
+    height: 44px;
+  }
+}
+.fileIcon {
+  font-size: 18px; // ikon boyutu
+  vertical-align: middle;
+}
+
+.fileIcon.pdf {
+  color: #e53935;
+}
+.fileIcon.word {
+  color: #2a5699;
+}
+.fileIcon.excel {
+  color: #1d6f42;
+}
+.fileIcon.ppt {
+  color: #d24726;
+}
+.fileIcon.archive {
+  color: #6d4c41;
+}
+.fileIcon.image {
+  color: #5c6bc0;
+}
+.fileIcon.generic {
+  color: #607d8b;
+}
+
+.fileIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  margin-right: 6px;
+  color: saddlebrown;
+  font-size: x-large;
+}
