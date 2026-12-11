@@ -6,6 +6,18 @@ A full-stack admin panel built for **Deniz Teknik**. It manages users and their 
 - **Backend:** Java 17 + Spring Boot 3 REST API (`/api/*`)
 - **Database:** PostgreSQL (hosted on Supabase)
 
+## Screenshots
+
+The screenshots use sample data and the English interface.
+
+![Login page](login.png)
+
+| Customer table (visitors and contact forms) | Settings |
+| --- | --- |
+| ![Customer table](visitors.png) | ![Settings](settings.png) |
+
+![User account management](user-management-expanded.png)
+
 ## Features
 
 - **Authentication:** login with Google reCAPTCHA, JWT-based sessions, and password / username / security-question reset flows
